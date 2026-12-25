@@ -12,7 +12,7 @@ Approximate total questions practised by 24 Dec: **~2,800**.
 | 22 Dec | LearnZapp PT5 | 77% | D1 88, D2 79, D3 69, D4 67, D5 81, D6 79, D7 74, D8 92 |
 | 23 Dec | CertPreps PT1 (~140 Q) | 72% | 38 misses logged; >90% judgment/reading |
 | 23 Dec | Udemy Six Practice Tests (150 Q, 3 blocks) | 68% (102/150) | Blocks: 56% → 64% → 84% |
-| 24 Dec | Practice test (~140 Q) | 68% | Mostly reading / elimination gaps |
+| 24 Dec | Practice test (140 Q) | 69% (96/140) | D7 50%, D4 60%, D1 64%; 44 misses, see review |
 
 ## Combined domain picture (21–22 Dec)
 
