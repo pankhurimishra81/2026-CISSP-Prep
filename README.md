@@ -9,7 +9,7 @@ Everything from my CISSP preparation in one place. Exam: **29 Dec 2026, 12:00 PM
 | **Before any practice test** (5 min) | [Traps and question decoding](02-exam-strategy/traps-and-question-decoding.md) → [Hooks by theme](05-misses/hooks-by-theme.md) |
 | **Revision by domain** | [Last-minute revision notes](01-last-minute/revision-notes.md) (all 8 domains + 28 Dec checklist) |
 | **Scenario questions** ("what FIRST / BEST") | [Action selection guide](02-exam-strategy/action-selection-guide.md) · [Exam mindset rules](02-exam-strategy/exam-mindset.md) |
-| **Memory blocks** | [Crypto](03-memory-sheets/crypto.md) · [Ports and OSI](03-memory-sheets/ports-and-osi.md) · [Ports table](03-memory-sheets/ports-table.md) · [Attacks](03-memory-sheets/attacks-and-countermeasures.md) · [Networking quick ref](03-memory-sheets/networking-quick-ref.md) |
+| **Memory blocks** | [Crypto](03-memory-sheets/crypto.md) · [Ports and OSI](03-memory-sheets/ports-and-osi.md) · [Ports table](03-memory-sheets/ports-table.md) · [Attacks](03-memory-sheets/attacks-and-countermeasures.md) · [Networking quick ref](03-memory-sheets/networking-quick-ref.md) · [Segmentation & converged protocols](03-memory-sheets/segmentation-and-converged-protocols.md) |
 | **Looking up a term** | [Glossary](04-concepts/glossary.md) · [Key concepts](04-concepts/key-concepts.md) · [Concept explainers](04-concepts/concept-explainers.md) |
 | **After a test** | [24 Dec test review](05-misses/2026-12-24-test-review.md) · [All test misses](05-misses/test-misses.md) · [Review queue](05-misses/review-queue.md) |
 | **28–29 Dec** | [Exam day tips](02-exam-strategy/exam-day-tips.md) |
