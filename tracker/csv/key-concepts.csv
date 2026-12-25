@@ -1,0 +1,543 @@
+ ,What it means / exam point,Don't confuse with,Domain,Known ✓,Review Queue theme,Times missed (live)
+Accountability,Senior management is ultimately accountable for security. Responsibility can be delegated; accountability cannot,Responsibility (can be delegated to CISO/IT),D1,True,AAA & accountability,6
+Due care,"DOING the right thing: implementing controls, patching, training. Failing it = negligence. 'Do care = Do'",Due diligence,D1,True,Due care vs due diligence,1
+Due diligence,"INVESTIGATING first: risk assessments, audits, vetting vendors before signing. 'Diligence = Discovery'",Due care,D1,True,Due care vs due diligence,1
+Risk mitigation,Reduce the risk with controls,"Avoidance, transference, acceptance",D1,True,Risk mgmt concepts & frameworks,11
+Risk avoidance,Stop the risky activity entirely,Mitigation,D1,True,Risk mgmt concepts & frameworks,11
+Risk transference,"Shift the financial impact (insurance, outsourcing). Cost moves; accountability never does",Acceptance,D1,True,Risk mgmt concepts & frameworks,11
+Risk acceptance,Knowingly live with the risk; must be a documented senior management decision,Risk rejection (ignoring it – never acceptable),D1,True,Risk mgmt concepts & frameworks,11
+Residual risk,Risk left AFTER controls are applied,Total / inherent risk (before controls),D1,True,Risk mgmt concepts & frameworks,11
+Value of safeguard,(ALE before − ALE after) − annual cost of safeguard. Negative = don't buy,ALE reduction alone (forgets the cost),D1,True,Risk maths,4
+Quantitative risk analysis,"Uses numbers and money (AV, EF, SLE, ARO, ALE). Objective, needs data",Qualitative,D1,True,Risk maths,4
+Qualitative risk analysis,"Uses ratings and judgment (High/Medium/Low, risk matrix). Fast, subjective",Quantitative,D1,True,Risk mgmt concepts & frameworks,11
+Delphi technique,Experts give ANONYMOUS opinions over several rounds until consensus; avoids groupthink,Brainstorming (not anonymous),D1,True,Risk mgmt concepts & frameworks,11
+Code of Ethics canons,"In order: 1 Protect society, 2 Act honorably, 3 Serve principals, 4 Advance the profession. 'Some Honest People Pass'",Order matters: higher canon wins,D1,True,Ethics (ISC2 + RFC 1087),3
+Policy,"High-level, MANDATORY statement of management intent; approved by senior management",Standard (mandatory specifics),D1,True,,
+Standard,"MANDATORY specific requirement (e.g., AES-256 for data at rest)",Policy (high-level),D1,True,,
+Baseline,"MANDATORY minimum security configuration for a system type (e.g., CIS Benchmark)",Standard,D1,True,"Baselines, scoping & tailoring",5
+Procedure,MANDATORY step-by-step 'how to' instructions,Guideline,D1,True,,
+Guideline,OPTIONAL recommendation – the only non-mandatory document,Procedure / standard,D1,True,,
+Trade secret,Protected by secrecy and NDAs; lasts as long as it stays secret; never registered,Patent (requires disclosure),D1,True,"Laws, licences & export",5
+Patent,"Protects inventions (novel, useful, non-obvious); 20 years; requires public disclosure",Trade secret,D1,True,"Laws, licences & export",5
+Copyright,"Protects creative expression (code, books); automatic; author's life + 70 years (US)",Patent (protects ideas/inventions),D1,True,"Laws, licences & export",5
+Trademark,"Protects brand identifiers (logos, names, slogans); renewable indefinitely while used",Copyright,D1,True,"Laws, licences & export",5
+Separation of duties,No single person completes a critical process alone; PREVENTS fraud,Job rotation (detects),D1,True,,
+Dual control,"Two people required together for one sensitive action (e.g., two approvals)",Split knowledge (each knows half the secret),D1,True,,
+Split knowledge,"No single person knows the whole secret (e.g., each holds part of a key)",Dual control,D1,True,,
+Job rotation,Moving staff between roles; DETECTS fraud and builds cross-training,Separation of duties,D1,True,,
+Mandatory vacation,Forced leave while someone else does the job; DETECTS hidden fraud,Job rotation,D1,True,,
+Collusion,Two or more people working together to defeat separation of duties,Privilege escalation,D1,True,,
+Termination (hostile),"Disable access AT notification, escort out, collect badge/devices, exit interview with NDA reminder",Friendly resignation (end of last day is fine),D1,True,,
+Threat,"Something that could exploit a vulnerability (e.g., hackers scanning)",Vulnerability,D1,True,Risk mgmt concepts & frameworks,11
+Vulnerability,"A weakness (e.g., missing patch)",Threat,D1,True,Risk mgmt concepts & frameworks,11
+Risk,Likelihood a threat exploits a vulnerability × impact,Threat,D1,True,Risk mgmt concepts & frameworks,11
+BCP order,"1 Project initiation (mgmt support, scope) → 2 BIA → 3 Preventive controls → 4 Recovery strategies → 5 Plan → 6 Test/train → 7 Maintain","BIA is most important analysis, but not first",D1,True,"BCP, backups & reliability",9
+NIST RMF steps,"Prepare, Categorize, Select, Implement, Assess (testers check), Authorize (boss signs ATO), Monitor (ongoing)",Assess vs Authorize vs Monitor,D1,True,Risk mgmt concepts & frameworks,11
+Threat modeling: STRIDE vs PASTA vs DREAD,STRIDE categorizes threats; PASTA is 7-stage risk-centric; DREAD rates/scores threats,Each other,D1,True,Threat modelling,2
+Supply chain / fourth-party risk,"Risk from vendors and from your vendors' vendors; use SLAs, right-to-audit, SBOM",Third-party risk only,D1,True,Third-party & vendor mgmt,6
+Data owner,Senior business person; CLASSIFIES data and approves access,Data custodian,D2,True,Data roles & labelling,4
+Data custodian,"Usually IT; IMPLEMENTS controls, backups, maintenance",Data owner,D2,True,Data roles & labelling,4
+Data controller,GDPR: decides WHY and HOW personal data is processed,Data processor,D2,True,Data roles & labelling,4
+Data processor,"GDPR: processes data on the controller's behalf (e.g., cloud vendor)",Data controller,D2,True,Data roles & labelling,4
+Data classification (government),Top Secret → Secret → Confidential → Unclassified,Commercial scheme,D2,True,Data roles & labelling,4
+Data classification (commercial),Confidential/Proprietary → Private → Sensitive → Public. Purpose: protection matched to value,Government scheme,D2,True,Data roles & labelling,4
+Data states,"At rest (disk) – encryption; In transit (network) – TLS/IPsec; In use (RAM/CPU) – hardest, secure enclaves",Each other,D2,True,Data protection & states,4
+Data remanence,Data left behind after deletion or formatting,Data retention,D2,True,Sanitisation & remanence,7
+Clearing / Purging / Destruction,Sanitization weakest to strongest. Clearing = overwrite for reuse in-house; Purging = unrecoverable by lab; Destruction = physical,Formatting (not sanitization),D2,True,Sanitisation & remanence,7
+Degaussing,"Magnetic erasure; works on HDDs and tapes, NOT on SSDs",Physical destruction (best for SSDs),D2,True,Sanitisation & remanence,7
+Crypto-shredding,Destroy the encryption keys so cloud data becomes unreadable; the answer for cloud disposal,Degaussing (you don't control cloud hardware),D2,True,Sanitisation & remanence,7
+Data masking,Hides PART of the real value (XXXX-1234); user still sees the real record,"Polyinstantiation, tokenization",D2,True,Data protection & states,4
+Tokenization,Replaces value with a random token; real value kept in a secure vault (payment cards),"Masking, encryption",D2,True,Data protection & states,4
+Anonymization,PERMANENTLY removes identifiers; can't be reversed,Pseudonymization (reversible),D2,True,Data protection & states,4
+Pseudonymization,Replaces identifiers with codes reversible with a key (GDPR term),Anonymization,D2,True,Data protection & states,4
+Data minimization,Collect and keep only what's necessary (GDPR principle),Data retention,D2,True,Data protection & states,4
+Retention policy,"Keep data only as long as required, then securely destroy; extra data = extra liability",Legal hold,D2,True,,
+Legal hold,"When litigation is expected, STOP destroying relevant data, overriding retention schedule; deleting = spoliation",Retention policy,D2,True,,
+Bell-LaPadula,"CONFIDENTIALITY (military, uses Secret/Top Secret labels). 
+
+Simple property (READ): no read up. 
+
+Star * property (WRITE): no write down. 
+
+Story: a Top Secret general can't put secrets in an Unclassified memo. Info flows only UP. 
+
+Exam method: 1) labels/leaking → BLP; 2) moving to a lower level? = down; 3) read or write?",Biba (mirror image),D3,True,,
+Biba,"INTEGRITY (trusted/untrusted, contamination). 
+
+Simple integrity (READ): no read down. 
+
+Star * integrity (WRITE): no write up. 
+
+Story: don't drink from a dirty glass; don't pour dirty water into a clean one. Info flows only DOWN",Bell-LaPadula,D3,True,,
+Clark-Wilson,"INTEGRITY via well-formed transactions and separation of duties (banking). 
+
+Access triple: subject → TP (approved program) → CDI (protected data). UDI = unvalidated input; 
+
+IVP = integrity check. Story: you go through the bank teller, never into the vault",Biba; Brewer-Nash (Chinese Wall),D3,True,,
+Brewer-Nash (Chinese Wall),"Prevents CONFLICTS OF INTEREST; 
+
+access changes based on what you've already seen. 'B = Business competitors'",Bell-LaPadula,D3,True,,
+Take-Grant,Model using directed graph of rights that subjects can take or grant,Brewer-Nash,D3,True,,
+Reference monitor / security kernel,"Reference monitor = concept that mediates ALL access; 
+
+security kernel = its implementation in the TCB",TCB (the whole set of protection components),D3,True,,
+Protection rings,Ring 0 = kernel (most privileged) → Ring 3 = user applications,Lower number = more privilege,D3,True,,
+Covert channel,Hidden communication path violating policy. Timing channel (modulates timing) vs storage channel (writes to shared storage),Side-channel attack,D3,True,,
+Side-channel attack,"Infers secrets from physical effects: timing, power use, cache, emanations (Spectre/Meltdown)",Covert channel,D3,True,,
+TEMPEST / emanations,"Electromagnetic leakage from devices; countered by Faraday cages, shielding, white noise",Side-channel (broader),D3,True,,
+Aggregation,COLLECTING many low-sensitivity items until the combined set is sensitive. 'Aggregation = Accumulation',Inference,D3,True,"Software dev, SDLC & DB",7
+Inference,DEDUCING hidden information from data you can access. 'Inference = Investigation',Aggregation,D3,True,"Software dev, SDLC & DB",7
+Polyinstantiation,"DEFENSE: different versions of a record at different clearance levels, so low users see a cover story",Data masking,D3,True,"Software dev, SDLC & DB",7
+Hashing,One-way function giving INTEGRITY only (no confidentiality). Used for passwords and file verification,"Encryption (two-way, confidentiality)",D3,True,,
+Salt,Unique random value per user added before hashing; defeats rainbow tables. 'Salt spoils the rainbow',"Pepper (secret, stored separately, same for all)",D3,True,,
+Key stretching,"Deliberately SLOW hashing (bcrypt, PBKDF2, scrypt, Argon2) to make guessing expensive",Salting,D3,True,,
+Rainbow table,Precomputed table of hashes for fast cracking; defeated by salting,Brute force (computes live),D3,True,"Authentication, SSO & Kerberos",15
+Symmetric vs asymmetric keys,"Symmetric: one shared key, fast, keys needed = n(n−1)/2. Asymmetric: key pairs, slow, keys = 2n",Each other,D3,True,Crypto: key counts,3
+Symmetric crypto basics,"One shared key; fast, for bulk data; confidentiality only, NO non-repudiation. Weakness: key distribution, n(n−1)/2 keys",Asymmetric,D3,True,Crypto: modes & attacks,7
+DES / 3DES / AES,"DES: 64-bit block, 56-bit key, 16 rounds, broken. 
+
+3DES: DES ×3, 112 or 168-bit key, retiring. 
+
+AES (Rijndael): 128-bit block, 128/192/256 key, 10/12/14 rounds, current standard",Each other,D3,True,Crypto: modes & attacks,7
+64-bit vs 128-bit block groups,"64-bit block (older): DES, 3DES, IDEA, Blowfish, Skipjack, CAST-128. 
+
+128-bit block (modern): AES, Twofish, RC6, CAST-256",–,D3,True,Crypto: modes & attacks,7
+Other symmetric algorithms (one fact each),"IDEA: 128-bit key, PGP. 
+Blowfish: 32–448-bit key, 
+Schneier, basis of bcrypt. 
+Twofish: Blowfish successor, AES finalist. 
+Skipjack: 80-bit key, Clipper chip, key escrow. 
+RC6: AES finalist",–,D3,False,Crypto: modes & attacks,7
+Block vs stream cipher,"Block encrypts fixed chunks; stream encrypts bit by bit. RC4 = the stream cipher to know (WEP, broken)",Each other,D3,True,Crypto: modes & attacks,7
+Confusion vs diffusion,"Confusion = SUBSTITUTION, hides key–ciphertext link ('C = Change letters'). 
+
+Diffusion = TRANSPOSITION/permutation, spreads plaintext changes ('D = Disperse')",Each other,D3,True,Crypto: modes & attacks,7
+Modes: ECB and CBC,"ECB: weakest, identical blocks → identical ciphertext ('ECB = Easy to break').  
+
+CBC: chains blocks with an IV; errors propagate",CFB / OFB / CTR,D3,True,Crypto: modes & attacks,7
+"Modes: CFB, OFB, CTR","CFB: stream version of CBC. 
+
+OFB: stream-like, no error propagation. 
+
+CTR: counter, parallel and fast, no error propagation",ECB / CBC,D3,True,Crypto: modes & attacks,7
+Modes: GCM and CCM (AEAD),Encryption PLUS authentication. GCM = CTR + authentication; CCM = CTR + CBC-MAC,Other modes (confidentiality only),D3,True,Crypto: modes & attacks,7
+One-time pad,"Only unbreakable cipher IF key is truly random, as long as the message, used once, and kept secret",Running key cipher,D3,True,Crypto: modes & attacks,7
+Work function,Time and effort needed to break a cipher; should exceed the value of the protected data,Key length,D3,True,,
+Nonce / IV / zero-knowledge proof,Nonce/IV: random value making each encryption unique. Zero-knowledge proof: proving you know something without revealing it,Salt (for hashing),D3,True,Crypto: modes & attacks,7
+Encrypt vs sign,"Confidentiality: encrypt with RECIPIENT's public key. Signature: sign with SENDER's private key, verify with sender's public",Each other,D3,True,Crypto: which key,5
+Non-repudiation,Sender can't deny sending; provided by digital signatures (private key only sender holds),HMAC (shared key – no non-repudiation),D3,True,Crypto: which key,5
+Key escrow,Trusted third party holds copies of keys for recovery,Key recovery agent,D3,True,,
+Certificate pinning,App trusts ONLY a specific known certificate; blocks valid-but-fake certs from other CAs,OCSP stapling,D3,True,,
+OCSP stapling,"Web server attaches CA-signed 'not revoked' proof to TLS handshake; faster, private",Certificate pinning,D3,True,,
+CRL vs OCSP,"CRL = a list you download (works offline, may be stale). OCSP = a question you ask (real time)",Each other,D3,True,,
+Root CA offline,Root CA kept offline in a vault; intermediate CAs issue day to day so a compromise is contained,High availability (not the priority for root),D3,True,,
+Digital signature process,"Hash the message, then encrypt the HASH with the SENDER's private key. Receiver verifies with sender's public key. Gives integrity + authenticity + non-repudiation; NOT confidentiality",HMAC (shared key),D3,True,Crypto: which key,5
+Hash vs HMAC vs signature,"Hash = integrity only. HMAC = integrity + authenticity (shared key, no non-repudiation – 'shared key = shared blame'). Signature = all three incl. non-repudiation",Each other,D3,True,Crypto: which key,5
+RSA,Asymmetric; security based on difficulty of FACTORING large prime numbers; encryption and signatures,ECC,D3,True,Crypto: key counts,3
+ECC,"Asymmetric with SHORT keys for equal strength: 256-bit ECC ≈ 3,072-bit RSA ≈ AES-128. Good for mobile and IoT",RSA,D3,True,Crypto: key counts,3
+Diffie-Hellman,"KEY EXCHANGE only – doesn't encrypt data; no authentication on its own, so open to MITM",RSA (encrypts),D3,True,Crypto: key counts,3
+ElGamal,Extension of Diffie-Hellman for encryption and signatures; drawback: DOUBLES message length,Diffie-Hellman,D3,True,Crypto: key counts,3
+X.509,"Standard format for digital certificates (subject, public key, issuer CA, validity dates, serial number, signature)",CSR (the request),D3,True,,
+Hash algorithms,"MD5 = 128-bit, broken. 
+SHA-1 = 160-bit, deprecated. 
+SHA-2 = 224/256/384/512, current. 
+SHA-3 = newest, different design",Encryption algorithms,D3,True,,
+Birthday attack,Finding two inputs with the SAME hash (collision). Defense: longer hash output,Rainbow table (precomputed password hashes),D3,True,,
+Cryptanalytic attack types,By attacker's power: Ciphertext-only (hardest) → Known plaintext (has pairs) → Chosen plaintext (picks plaintext to encrypt) → Chosen ciphertext (picks ciphertext to decrypt). 'Only → Known → Chosen',Each other,D3,True,Crypto: modes & attacks,7
+Meet-in-the-middle,Attack that encrypts forward and decrypts backward to meet in the middle; why 2DES ~ DES and 3DES ~ 112-bit,Man-in-the-middle (network interception),D3,True,Crypto: modes & attacks,7
+Link vs end-to-end encryption,"Link: encrypts EVERYTHING incl. headers, decrypted/re-encrypted at each hop. End-to-end: encrypts PAYLOAD only; headers visible for routing",Each other,D3,True,,
+PGP vs S/MIME,PGP = web of trust (users vouch for each other). S/MIME = CA-issued certificates (hierarchical PKI),Each other,D3,True,,
+Steganography vs watermarking,"Steganography = HIDING data inside another file (e.g., an image). Watermarking = marking ownership, often invisible, to trace copies","Encryption (hides meaning, not existence)",D3,True,,
+Kerckhoffs's principle,A cryptosystem should be secure even if everything except the key is public,Security through obscurity,D3,True,,
+Security through obscurity,"Relying on secrecy of design (hidden SSID, hidden URLs); weak on its own",Kerckhoffs's principle,D3,True,,
+TPM vs HSM,TPM = chip in your laptop; HSM = dedicated appliance in the data center,Each other,D3,True,,
+Shared responsibility model,IaaS: you secure OS+apps+data; PaaS: apps+data; SaaS: data+access. Customer ALWAYS accountable for its data,Provider responsibility,D3,True,Cloud models,2
+VM escape,Attacker breaks OUT of a guest VM to the hypervisor/other VMs; most serious virtualization threat,VM sprawl,D3,True,Architecture & system types,17
+VM sprawl,"Too many unmanaged, unpatched VMs; a management problem, not an attack","VM escape, shadow IT",D3,True,Architecture & system types,17
+Hyperjacking,Malicious hypervisor installed underneath the OS,VM escape,D3,True,Architecture & system types,17
+Shadow IT,"Technology used without IT approval (e.g., unsanctioned SaaS)",VM sprawl,D3,True,,
+Fail-safe vs fail-secure,Fail-safe (fail-open) protects PEOPLE: doors unlock on power loss. Fail-secure stays locked to protect assets. Life safety wins,Each other,D3,True,Secure design principles,5
+Fire classes (US),"A = Ash (paper, wood); B = Boil (flammable liquids, fuel); C = Current (electrical); D = Dense metals; K = Kitchen oils","Diesel = B, not K",D3,True,Physical & environmental,8
+Fire suppression (water),"Wet pipe (always full); Dry pipe (air, cold areas); Pre-action (needs detector + head – BEST for data centers); Deluge (never for data centers)",Dry pipe vs pre-action,D3,True,Physical & environmental,8
+Gas suppression,"CO₂ or clean agents (FM-200) for electrical fires, no water damage. CO₂ can suffocate – evacuate first. Halon banned",Water systems,D3,True,Physical & environmental,8
+Power problems,"Momentary vs prolonged: 
+HIGH = Spike (momentary) / Surge (prolonged); 
+LOW = Sag (momentary) / Brownout (prolonged); 
+NONE = Fault (momentary) / Blackout (prolonged). 
+'Spike & Sag are Short'; spike = up, sag = down",Each other,D3,True,Physical & environmental,8
+Humidity risks,"Too LOW (dry) = static electricity discharge. 
+Too HIGH (damp) = condensation and corrosion. '
+Dry = Discharge, Damp = Decay'",Each other,D3,True,Physical & environmental,8
+Fire detector types,"Fixed-temperature (set point, cheapest, slowest); 
+Rate-of-rise (how fast temp climbs); 
+Flame-actuated (infrared, fast, expensive); 
+Smoke-actuated (early warning)",Suppression types,D3,True,Physical & environmental,8
+CPTED strategies,"Natural surveillance (SEE – lighting, windows, low hedges); Natural access control (STEER – paths, fences to controlled entrances); Territorial reinforcement (OWN – signs, boundaries). 'See it, steer it, own it'",Each other,D3,True,Physical & environmental,8
+Access control vestibule (mantrap),Two-door space allowing one person at a time; stops tailgating,Turnstile,D3,True,Physical & environmental,8
+Tailgating vs piggybacking,Tailgating = following in WITHOUT consent; piggybacking = WITH the authorized person's consent,Each other,D3,True,Physical & environmental,8
+OSI layers,"7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. 'All People Seem To Need Data Processing'",TCP/IP 4-layer model,D4,True,Network protocols & services,14
+Firewall types,"Packet filter (L3/4, no memory) → Circuit-level (L5) → Stateful (state table) → Application proxy (L7) → NGFW",WAF (web apps only),D4,True,"Firewalls, IDS & filtering",7
+Screened subnet (DMZ),Buffer zone for public servers between two firewalls; contains a breach,"VPN (encrypted tunnel), VLAN",D4,True,Segmentation & NAT,13
+Bastion host,"Hardened server exposed to attack, usually in the DMZ",Honeypot,D4,True,Segmentation & NAT,13
+802.1X roles,Supplicant = device; Authenticator = switch/AP (bouncer); Authentication server = RADIUS (guest list),Each other,D4,True,NAC & 802.1X,4
+SYN flood,Half-open TCP connections exhaust server; defense SYN cookies,Smurf,D4,True,"Firewalls, IDS & filtering",7
+Smurf / Fraggle,Smurf: ICMP to broadcast with victim's spoofed IP. Fraggle: same with UDP,SYN flood,D4,True,"Firewalls, IDS & filtering",7
+Teardrop / Ping of death,Teardrop: overlapping malformed fragments. Ping of death: oversized ICMP packet,Smurf,D4,True,"Firewalls, IDS & filtering",7
+DNS cache poisoning / pharming,Fake records injected so users are redirected to malicious sites; defense DNSSEC,Phishing (lure by message),D4,True,Network protocols & services,14
+Insecure → secure protocols,"Telnet→SSH, 
+
+FTP→SFTP/FTPS, 
+
+HTTP→HTTPS, 
+
+SNMPv1/2→SNMPv3, 
+
+LDAP→LDAPS",–,D4,True,Network protocols & services,14
+Email authentication trio,"ALL THREE are DNS records – what's IN the record decides. 
+
+LIST of servers/IPs allowed to send = SPF (Sender Policy Framework: 'who may send'). 
+
+Public KEY to verify signatures = DKIM. 
+
+RULES (none/quarantine/reject) + REPORTS = DMARC. 
+
+Test: 'Is it a list of who can send?' → SPF (missed 4x)",S/MIME (user-level encryption & signing),D4,True,Network protocols & services,14
+VPN protocols,"PPTP = insecure, avoid. L2TP = no encryption alone, pair with IPsec. IPsec = strong, network layer. TLS/SSL VPN = strong, firewall-friendly remote access",–,D4,True,VPN & IPsec,5
+Layer 2 attacks,"MAC flooding = fill switch MAC table so it broadcasts like a hub (defense: port security). 
+
+ARP poisoning = fake IP-to-MAC mapping for MITM. 
+
+VLAN hopping = jump VLANs via switch spoofing/double tagging",Each other,D4,True,Segmentation & NAT,13
+Switch vs router / segmentation,"Switch = Layer 2 (MAC); 
+
+router = Layer 3 (IP). 
+
+DMZ = one buffer zone; 
+
+VLAN = groups on same switches; 
+
+microsegmentation = a zone per workload (Zero Trust)",Each other,D4,True,Segmentation & NAT,13
+RADIUS vs TACACS+,"RADIUS: UDP, encrypts password only, combines authN + authZ, network/Wi-Fi access. TACACS+: TCP, encrypts ENTIRE packet, separates all three A's, device admin. 'TACACS+ = Totally encrypted, TCP, Three A's'",Each other,D5,False,AAA & accountability,6
+Authentication factors,"Something you know, have, are (+ somewhere you are, something you do). MFA needs DIFFERENT types",Two-step (same type twice),D5,False,"Authentication, SSO & Kerberos",15
+Type I vs Type II error,Type I = False Rejection (annoying). Type II = False Acceptance (dangerous). 'Type 2 = Too many let in',Each other,D5,False,"Authentication, SSO & Kerberos",15
+Least privilege,Minimum permissions needed for the job,Need to know,D5,False,,
+Need to know,"Even with clearance, access only the data your task requires",Least privilege,D5,False,Access control models,11
+Privilege creep,Access piling up across role changes; fix with mover process and access reviews,Privilege escalation (an attack),D5,False,,
+Privilege escalation,Attack gaining higher rights: vertical (user→admin) or horizontal (another user's data),Privilege creep,D5,False,,
+Identity lifecycle (JML),Joiner (provision by role) → Mover (remove old access) → Leaver (disable immediately); plus periodic access reviews,–,D5,False,,
+Access control models,DAC = owner decides; MAC = labels/clearance; RBAC = job role; ABAC = attribute rules,Each other,D5,False,Access control models,11
+SAML vs OAuth vs OIDC,SAML = XML enterprise SSO (authN+authZ); OAuth = authorization only; OIDC = authentication on OAuth (JWT),Each other,D5,False,Identity federation,8
+SOC report choice,Step 1: affects financial statements? SOC 1. Security details? SOC 2. Public? SOC 3. Step 2: one date = Type I (photo); a period = Type II (video),Type I vs Type II,D6,False,Audit & log review,3
+Black / gray / white box,Black = zero knowledge (outsider); Gray = partial; White = full knowledge (most thorough),Blind / double-blind,D6,False,Testing methods,5
+Double-blind test,Even defenders (SOC) don't know a test is happening,Blind test,D6,False,Testing methods,5
+Penetration test authorization,Always needs WRITTEN approval from senior management first,–,D6,False,Testing methods,5
+Fuzzing,Broken/random input on purpose to find crashes. Mutation (dumb) vs generational (smart),Synthetic monitoring,D6,False,Testing methods,5
+Synthetic monitoring,Scripted robot user runs normal transactions on a schedule; proactive,"RUM (real users, passive), fuzzing",D6,False,Testing methods,5
+Regression testing,Re-testing after changes to ensure nothing previously working broke,Unit testing,D6,False,Testing methods,5
+Signature vs anomaly IDS,"Signature: known patterns, low false positives, misses zero-days. Anomaly: baseline deviations, catches zero-days, more false positives",Each other,D7,False,"Firewalls, IDS & filtering",7
+Honeypot / honeynet,Decoy system/network to lure attackers. Enticement is legal; entrapment is not,Bastion host,D7,False,"Firewalls, IDS & filtering",7
+Incident response order,Detection → Response → Mitigation (contain) → Reporting → Recovery → Remediation → Lessons learned. 'DR. MRRRL',Wiping early destroys evidence,D7,False,Incident response,1
+Order of volatility,Collect most fleeting first: CPU/cache → RAM → network/processes → disk → remote logs → backups. Don't power off first,–,D7,False,Evidence & investigations,6
+Chain of custody,"Documents who handled evidence, when and why; without it evidence may be inadmissible",–,D7,False,Evidence & investigations,6
+Admissible evidence,"Must be relevant, material, competent (legally obtained)",–,D7,False,Evidence & investigations,6
+Evidence types,Best = original; Secondary = copy; Direct = proves fact alone; Circumstantial = implies; Corroborative = supports; Hearsay = secondhand (usually inadmissible),Best vs hearsay,D7,False,Evidence & investigations,6
+Business records exception,"Logs are hearsay, but admissible if created routinely, in the normal course of business, at/near the time of the event, not for the lawsuit. 'Hearsay with a hall pass'",Direct evidence (witness's own senses),D7,False,Evidence & investigations,6
+Investigation types & standard of proof,"Administrative/operational = internal policy (lowest bar). Civil = disputes, preponderance of the evidence. Criminal = law broken, beyond a reasonable doubt (highest). Regulatory = government compliance, varies",Each other,D7,False,Standard of proof,2
+Computer crime types (by motive),"Military & intelligence; Business (espionage); Financial (money); Terrorist (disruption, fear); Grudge (revenge, often insiders); Thrill (fun, bragging, script kiddies)",Each other,D7,False,Attack categories & motives,6
+Change management,Request → Review/impact → Approve (CAB) → Test → Implement with rollback plan → Document. Emergency changes documented after,Configuration management,D7,False,Asset management,3
+Configuration drift,System settings wander from the approved baseline; detect by comparing to baseline,Change management,D7,False,Asset management,3
+Backup types,"Full: everything, resets bit. Incremental: since last backup, resets bit; restore = full + ALL incrementals. Differential: since last full, doesn't reset; restore = full + latest diff",Differential Doesn't reset',D7,False,"BCP, backups & reliability",9
+Recovery sites,"Mirrored (instant) → Hot (hours) → Warm (a day+) → Cold (weeks, cheapest)",–,D7,False,"BCP, backups & reliability",9
+DR test types,Checklist → Tabletop/walkthrough → Simulation → Parallel → Full interruption (needs mgmt approval),–,D7,False,DR tests & exercises,5
+Recovery metrics,RPO = data loss; RTO = restore time; MTD = survival ceiling; RTO < MTD; MTD = RTO + WRT,Each other,D7,False,"BCP, backups & reliability",9
+Cyber Kill Chain,Lockheed Martin: Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on objectives,MITRE ATT&CK (tactics & techniques matrix),D7,False,,
+Malware types,Virus = needs a host file; Worm = self-propagates; Trojan = disguised as legit; Rootkit = hides at deep level; Logic bomb = triggers on condition; Ransomware = encrypts for ransom,Each other,D8,False,,
+Virus types,"Polymorphic = changes its code each infection ('many shapes'; defense: heuristics). Stealth = hides by tampering with OS. Multipartite = infects several ways (files + boot). Macro = Office documents. Encrypted = body encrypted, small decryptor constant. Boot sector/MBR = loads before OS. Service injection = hides in trusted processes","Worm, Trojan",D8,False,,
+Reflected vs stored XSS,"Reflected = script in a crafted LINK, bounced back once to whoever clicks ('mirror'). Stored = script SAVED on server (comment/profile), hits EVERY visitor ('landmine'), more severe. Defense: output encoding + input validation (+ CSP)",CSRF,D8,False,,
+CMMI levels,1 Initial (chaos) → 2 Repeatable/Managed → 3 Defined (standard org-wide processes) → 4 Quantitatively Managed (metrics) → 5 Optimizing. 'I Really Don't Mind Optimizing',SDLC models,D8,False,"Software dev, SDLC & DB",7
+SDLC models,Waterfall = sequential; Agile = sprints; Spiral = risk analysis each loop; V-Model = each phase paired with a test,Each other,D8,False,"Software dev, SDLC & DB",7
+DevSecOps,"Security built into every sprint and the CI/CD pipeline, not tested at the end",DevOps,D8,False,"Software dev, SDLC & DB",7
+Code signing,Proves publisher identity and integrity; does NOT prove code is safe (SolarWinds),Encryption,D8,False,,
+Root cause over compensating control,Exam prefers fixing the cause (parameterized queries) over a compensating layer (WAF),–,D8,False,,
+Manager mindset,Exam answers: human safety first; report and follow process; senior management decides; root cause over quick fix,Technician answer,All,False,,
+Symmetric block sizes,"OLD = 64, AES-ERA = 128. 
+64-bit block: DES, 3DES, IDEA, Blowfish, Skipjack, CAST-128. 
+128-bit block: AES, RC6, CAST-256 (RC6 & CAST-256 were AES candidates, so they copied AES). 
+Rijndael & RC5 = variable",Key size (separate column in Sybex Table 6.9),D3,False,Crypto: modes & attacks,7
+RC4 = stream cipher,"The ONLY stream cipher in the table: no block size. Key 40–2,048. Used in old WEP/SSL (now broken)","RC5 (block, variable 32/64/128) and RC6 (128 block)",D3,True,Crypto: modes & attacks,7
+DES / 3DES keys,"DES = 56-bit key (64 incl. 8 parity bits), 64-bit block. 
+3DES = 2×56 = 112 or 3×56 = 168; block still 64",AES (128/192/256),D3,True,Crypto: modes & attacks,7
+AES key sizes & rounds,"Keys 128 / 192 / 256 (+64 each step) → rounds 10 / 12 / 14. Block always 128. 
+RC6 has same key sizes",Rijndael (variable block); DES,D3,True,Crypto: modes & attacks,7
+IDEA,"A good IDEA is worth 128': 128-bit key, 64-bit block. 
+Used in PGP","AES (also 128-bit key, but 128-bit block)",D3,True,Crypto: modes & attacks,7
+Skipjack,"SKIP to 80': 80-bit key, 64-bit block. 
+Ran on the Clipper chip = US government KEY ESCROW",Blowfish,D3,True,Crypto: modes & attacks,7
+Blowfish,"The puffer fish puffs up from 32 to 448': 
+key 32–448, 64-bit block. 
+Bruce Schneier, free/unpatented (Twofish = his AES finalist)","Skipjack, Twofish",D3,True,Crypto: modes & attacks,7
+Wide key ranges: RC4 / RC5 / CAST,"RC4 40–2,048 and RC5 0–2,040 ('RCs go up to about 2,000'). 
+CAST-128 = up to 128-bit key; CAST-256 = up to 256 (name = max key). 
+Low priority: don't memorise exact ranges",–,D3,True,Crypto: modes & attacks,7
+Framework categories (sort first!),"Ask WHICH BUCKET: 
+Governance/control (COBIT, ITIL, COSO, NIST CSF, CIS) · 
+
+
+Risk (NIST RMF/800-37, 800-53, ISO 31000, ISO 27005, OCTAVE, FAIR) · 
+
+Standards/compliance (ISO 27001/27002, PCI DSS, SOC) · 
+
+Architecture (Zachman, SABSA, TOGAF). 
+
+The exam tests PURPOSE, not owners",–,D1,True,Risk mgmt concepts & frameworks,11
+COBIT (ISACA),IT GOVERNANCE: aligns IT with BUSINESS GOALS; separates governance from management. Hook: 'COBIT = the BOARD's view of IT'. Keyword: align IT with business,"ITIL (operations), COSO (financial)",D1,True,Risk mgmt concepts & frameworks,11
+ITIL,"IT SERVICE MANAGEMENT best practice: incident, problem, change, service desk. Hook: 'ITIL = the IT help desk library'",COBIT (governance),D1,True,Risk mgmt concepts & frameworks,11
+COSO,INTERNAL CONTROLS for FINANCIAL REPORTING (SOX). Hook: 'COSO = the accountants' framework',COBIT (IT governance),D1,True,Risk mgmt concepts & frameworks,11
+NIST CSF 2.0,"VOLUNTARY, outcome-based. 6 functions: Govern, Identify, Protect, Detect, Respond, Recover ('Great Ideas Prevent Disasters, Respond, Recover'). Tiers 1–4 + Profiles",NIST RMF (federal step-by-step process),D1,True,Risk mgmt concepts & frameworks,11
+CIS Controls v8,"18 PRIORITISED technical controls in Implementation Groups IG1–3. Hook: 'CIS = the to-do list, most important first'",CIS Benchmarks (hardening config settings),D1,True,Risk mgmt concepts & frameworks,11
+NIST RMF (SP 800-37),"US FEDERAL systems, 7 steps: Prepare, Categorize, Select, Implement, Assess, Authorize, Monitor ('People Can See I Am Always Monitoring'). Assess = testers, Authorize = senior official (ATO)",NIST CSF; SP 800-53,D1,True,Risk mgmt concepts & frameworks,11
+NIST SP 800-53,The CATALOGUE of security & privacy controls (20 families) that RMF and FedRAMP select from. Hook: '53 = the menu',800-37 (the process),D1,True,Risk mgmt concepts & frameworks,11
+ISO 31000 vs ISO 27005,"31000 = ENTERPRISE risk management (all risk, any org). 27005 = INFORMATION SECURITY risk management, supports 27001. Hook: '31000 = all risk; 27005 = security risk'",Each other,D1,True,Risk mgmt concepts & frameworks,11
+OCTAVE vs FAIR,"OCTAVE (CMU SEI) = SELF-DIRECTED, workshop-based, qualitative risk assessment by your own staff ('do it yourself'). FAIR = QUANTITATIVE risk in DOLLARS ('FAIR = risk in $')",Each other,D1,True,Risk mgmt concepts & frameworks,11
+ISO 27001 vs 27002,"27001 = ISMS REQUIREMENTS, the org can be CERTIFIED ('the certificate'). 
+27002 = implementation GUIDANCE for controls (93 controls, 4 themes) ('the how-to')",Each other,D1,True,Risk mgmt concepts & frameworks,11
+PCI DSS v4.0,"CONTRACTUAL standard (card brands), NOT a law: 12 requirements to protect CARDHOLDER data. Hook: 'PCI = plastic cards'","Laws: GLBA, SOX, HIPAA",D1,True,Risk mgmt concepts & frameworks,11
+Zachman,"Enterprise architecture MATRIX: What/How/Where/Who/When/Why × each stakeholder's view. A structure (taxonomy), not a method. Hook: 'the 6-question grid'","SABSA, TOGAF",D3,False,Risk mgmt concepts & frameworks,11
+SABSA,"SECURITY architecture driven by BUSINESS requirements; Zachman-style grid applied to security; layers contextual → conceptual → logical → physical → component → operational. Hook: 'Security version of Zachman, Business first'","Zachman, TOGAF",D3,False,Risk mgmt concepts & frameworks,11
+TOGAF,"Enterprise architecture METHOD: the ADM (Architecture Development Method) cycle, The Open Group. Hook: 'TOGAF = the step-by-step method'","Zachman (structure, not method)",D3,False,Risk mgmt concepts & frameworks,11
+Framework keyword → answer,"align IT with business → COBIT ·
+service management → ITIL 
+financial reporting/SOX controls → COSO 
+certify ISMS → ISO 27001 
+federal system/ATO → NIST RMF 
+voluntary Govern-Identify-Protect → NIST CSF 
+business-driven security architecture → SABSA 
+prioritised controls → CIS · risk in $ → FAIR",–,D1,True,Risk mgmt concepts & frameworks,11
+802.11 Wi-Fi numbers,"Order of Wi-Fi 1–4 is b, a, g, n ('a BAG Now'), then ac = 5, ax = 6/6E, be = 7. The original 802.11 = Wi-Fi 0",Letters are NOT in alphabetical order,D4,False,Wireless,7
+802.11 frequencies,"2.4 GHz only: 802.11, b, g. 5 GHz only: a and ac ('A = five'). BOTH 2.4 & 5: n. ax adds 6 GHz (6E). be (Wi-Fi 7) coexists on 2.4/5/6",–,D4,False,Wireless,7
+802.11 speeds,"802.11 = 2 Mbps → b = 11 Mbps → a & g = 54 Mbps ('the 54 twins': same speed, a on 5 GHz, g on 2.4) → n = 200+ Mbps (up to 600) → ac = 1 Gbps+ → ax (Wi-Fi 6) ≈ 10 Gbps. Hook: '2, 11, 54-54, 200+, 1 G' – roughly each generation jumps a big step. Note: some slides show n as 2.4 GHz only – n actually runs on BOTH 2.4 and 5 GHz (row 207)",–,D4,False,Wireless,7
+802.11 backward compatibility,Only on the SAME frequency: g works with b (both 2.4); n works with b/g and a; ac works with a. a and b are NOT compatible (5 vs 2.4). Likely question: 'which amendment is backward compatible with 802.11b?' → g (or n),–,D4,False,Wireless,7
+2.4 GHz vs 5 GHz,"2.4 = longer range, better through walls, MORE interference (microwaves, Bluetooth), only 3 non-overlapping channels (1, 6, 11). 5 = faster, shorter range, more channels, less interference",–,D4,False,Wireless,7
+802.11 vs 802.11i vs 802.1X,"802.11 = Wi-Fi standard family. 802.11i = security amendment = WPA2 (AES-CCMP). 802.1X = SEPARATE port-based authentication standard (supplicant, authenticator, RADIUS), used with WPA2/3-Enterprise",Each other,D4,False,Wireless,7
+IPsec VPN vs HTML5 (clientless/SSL portal) VPN,"IPsec = client software installed + configured on a MANAGED device; gives FULL network access (Layer 3 tunnel). HTML5/clientless = runs in any BROWSER, nothing to install, gives access to SPECIFIC apps only. Clues 'home/borrowed/unmanaged devices' + 'specific applications' → HTML5/clientless. Hook: 'Unknown laptop? Give it a BROWSER, not your NETWORK'","Remote desktop (exposes RDP, needs office PC per user); dedicated lines (impractical)",D4,False,VPN & IPsec,5
+IPv4 classes + special ranges,"CLASSES (first octet): 
+A = 1–126, mask /8 (255.0.0.0), huge networks · (127 = loopback) · 
+
+B = 128–191, /16 (255.255.0.0) · 
+
+C = 192–223, /24 (255.255.255.0), small networks · 
+
+D = 224–239 MULTICAST · 
+
+E = 240–255 experimental. 
+
+Hook: boundaries '127 – 191 – 223 – 239' = each class ENDS just before the next doubling (128, 192, 224, 240); 'A-B-C = 8-16-24 bits of network'; 'D = Do multicast (IGMP)'. PRIVATE (RFC 1918, not internet-routable, used with NAT): one per class – A: 10.0.0.0/8 · B: 172.16–172.31 /12 · C: 192.168.0.0/16. LOOPBACK = 127.x.x.x ('talking to myself'). APIPA = 169.254.x.x (DHCP failed). Classes are legacy – real networks use CIDR (/xx) today","IPv6: ::1 = loopback, fe80:: = link-local (APIPA-like), fc00::/7 = unique local (private-like)",D4,False,Segmentation & NAT,13
+NAT types: static vs dynamic vs PAT,"STATIC NAT = 1 private ↔ 1 public, fixed (publish an internal server to outsiders). 
+
+DYNAMIC NAT = pool of public IPs handed out first-come; when the pool runs out, others wait. 
+
+PAT (Port Address Translation, 'NAT overload') = MANY private hosts share ONE/few public IPs, told apart by PORT numbers (home routers). 
+
+Clue 'few public IPs, many devices' → PAT. 
+
+Hook: 'PAT = Ports Allow Thousands'","SDN (separates control/data plane), IPsec (encryption), IPX (old Novell protocol)",D4,False,Segmentation & NAT,13
+NIST SP 800-88 + hidden storage,"NIST SP 800-88 = THE media sanitization standard: CLEAR (overwrite, reuse inside org) → PURGE (degauss, crypto-erase, secure erase; safe to leave org) → DESTROY (shred, incinerate, pulverize). Pick by data sensitivity + where the media goes next ('stays in org = clear; leaves org = purge; top secret or can't purge = destroy'). SSD/flash: overwriting misses spare cells, degaussing does nothing → crypto-erase or destroy. Hidden storage: copiers/MFPs, printers, routers, phones, smart TVs, leased laptops. Hook: 'The copier remembers every page you fed it'","Asset inventory/management (tracking, not sanitizing); erasing = just delete (weakest)",D2,False,Sanitisation & remanence,7
+TCSEC vs ITSEC vs Common Criteria,"TCSEC (Orange Book, US DoD 1985): CONFIDENTIALITY only, standalone systems, levels 
+
+D (minimal) → C1/C2 (discretionary) → B1/B2/B3 (mandatory, labels) → A1 (verified design). 
+
+ITSEC (Europe 1991): adds INTEGRITY (+availability), networked systems
+
+rates FUNCTIONALITY (F) and ASSURANCE (E0–E6) separately. 
+
+COMMON CRITERIA (ISO 15408): international, REPLACED both, CURRENT. 
+Protection Profile = what the CUSTOMER needs; Security Target = what the VENDOR claims; TOE = the product evaluated; 
+
+EAL1 (functionally tested) → EAL7 (formally verified design & tested). Hooks: 'Orange = Old, US, Confidentiality only'; 'ITSEC = Europe, adds Integrity'; 'CC = Current, global'; 'PP = Purchaser, ST = Seller'",Certification (technical evaluation) vs Accreditation (management's formal approval to operate),D3,False,,
+Cloud identity protocols: SPML / SAML / OAuth / OIDC,"SPML = PROVISIONING: create/change/delete accounts across systems (XML; modern successor SCIM). SAML = AUTHENTICATION + attributes for enterprise web SSO (XML assertions; IdP, SP, principal). OAuth 2.0 = AUTHORIZATION only: delegated access with tokens, app never sees your password (RFC 6749, IETF). OIDC/OpenID Connect = AUTHENTICATION layer on top of OAuth (JSON/JWT ID token, 'Sign in with Google'; OpenID Foundation). Flow: SPML creates the account → SAML/OIDC proves who you are → OAuth grants what an app may do. Hook: 'SPML = Sets up; SAML = Signs in (enterprise); OIDC = signs in (consumer/mobile); OAuth = Only Authorizes'","Kerberos (on-prem tickets), RADIUS/TACACS+ (network AAA)",D5,False,Identity federation,8
+OSI protocols by layer (DestCert map),"Ask 'what does it work with?' 
+
+L1 Physical = signals/cables: hubs, repeaters; CSMA/CA & CD; (DestCert puts 802.1X here, most books L2). 
+
+L2 Data Link = MAC addresses, local link: ARP, PPP, PPTP, PAP/CHAP/EAP; switches, bridges. 
+
+L3 Network = IP addresses, routing: ICMP (ping), IPsec, IGMP (multicast); routers, packet-filter firewalls. 
+
+L4 Transport = ports: TCP/UDP, SSL/TLS, (BGP). 
+
+L5 Session = conversations: NetBIOS, RPC; circuit-proxy firewall. 
+
+L6 Presentation = format/encrypt/compress (JPEG, ASCII). 
+
+L7 Application = what users use: HTTP/S, DNS, SSH, SNMP, LDAP, DHCP; application (proxy/WAF) firewalls. 
+
+Mnemonic: 'Please Do Not Throw Sausage Pizza Away'",Row 125 OSI layers; IPsec = L3 vs TLS = L4,D4,False,Network protocols & services,14
+RADIUS vs TACACS+ vs Diameter,"RADIUS: open standard, UDP 1812/1813, encrypts ONLY the password, combines authentication + authorization; network access (Wi-Fi 802.1X, VPN, dial-in). TACACS+: Cisco, TCP 49, encrypts the ENTIRE packet, SEPARATES all three A's; device administration (who can run which router command). Diameter: RADIUS successor, TCP/SCTP 3868, TLS/IPsec, reliable, extensible; mobile carriers (4G/LTE/5G roaming, IMS). Hooks: 'RADIUS = UDP, password only'; 'TACACS+ = TCP, Total encryption, separates AAA'; 'Diameter = twice the radius'","Kerberos (tickets, SSO in a domain); old TACACS/XTACACS",D5,False,AAA & accountability,6
+"IPsec: transport vs tunnel, AH vs ESP","TRANSPORT mode = encrypts only the PAYLOAD; original IP header stays visible; host-to-host. TUNNEL mode = encrypts the WHOLE original packet (header + payload) and adds a NEW outer IP header; gateway-to-gateway (site-to-site VPN). AH = Authentication Header: integrity + authentication, NO encryption. ESP = Encapsulating Security Payload: ENCRYPTION + integrity + authentication. IKE = sets up keys/SAs. Hooks: 'Transport = only the cargo is locked, address label visible'; 'Tunnel = whole parcel in a new envelope'; 'AH = Authenticates, ESP = Encrypts'",TLS (Layer 4) vs IPsec (Layer 3),D4,False,VPN & IPsec,5
+Evidence rules: hearsay vs best vs parol,HEARSAY = second-hand info (logs) needs a person to testify how it was produced; business records exception. BEST evidence = original over copy. PAROL = written contract is the whole deal ('parol sounds like oral'). 'Testimonial evidence rule' = not a rule (distractor),"Evidence TYPES (real, documentary, testimonial)",D7,False,Evidence & investigations,6
+Standard of proof (missed 4x!),"Jail = Doubt; Money = More-likely'. Criminal = beyond a reasonable doubt. Civil/lawsuit/contract = PREPONDERANCE (>50%). Clear & convincing = rare middle (fraud, custody) → treat as distractor",Evidence types,D7,False,Standard of proof,2
+Due diligence vs due care,"Diligence = HOMEWORK before acting (research, assess, verify vendor). Care = ACTION (implement, maintain, reasonable person). House: inspect before buying = diligence; lock doors after = care. Fail due care = negligence",Each other,D1,False,Due care vs due diligence,1
+Access control models: who decides?,"DAC = data owner Decides. MAC = system via LABELS (Bell-LaPadula, Biba, military). RBAC = Role. Rule-based = global rules for all. ABAC = Any combination of Attributes (if-then). Formal models / clearance → MAC",ABAC vs MAC,D5,False,Access control models,11
+Logs must leave the crime scene,Insider purged local logs → send logs to a separate hardened host / central log server / SIEM / WORM. Encryption doesn't stop deletion; 'require admin' fails if attacker IS admin; rotation deletes logs. Test: 'would this control have stopped THIS attacker?',Log rotation,D7,False,Audit & log review,3
+Account reviews: what vs how,"WHICH accounts to review → PRIVILEGED (highest risk), even with no 'priority' wording. HOW to pick a portion → RANDOM sample. Option from a different category (a method when asked for a type) = distractor",Clipping levels (non-statistical),D6,False,Audit & log review,3
+Export controls,"Tech crossing a border → export controls'. US EAR (dual-use: encryption, advanced chips/GPUs), ITAR (military), Wassenaar Arrangement (international, encryption). Travellers carrying ENCRYPTION to embargoed countries need training/licence. 'Regulation' question → a law, not ethics",Ethics,D1,False,"Laws, licences & export",5
+US laws by industry,"HIPAA = health; GLBA = banks; SOX = public co. financials; FERPA = student records; COPPA = kids <13 (parental consent, FTC); FISMA/FedRAMP = federal agencies; CFAA = hacking crime (protected computers); ECPA = wiretapping; DMCA = copyright circumvention; CalOPPA = post a privacy policy; CCPA = CA consumer rights; 4th Amendment = no govt search without warrant/consent (not private employers)",Each other,D1,False,"Laws, licences & export",5
+PHI vs PII; GDPR controller vs processor,"Under [law]' → use that law's word. HIPAA: payment/billing for healthcare = PHI ('at the doctor's even the bill is health info'). GDPR: CONTROLLER decides why (client who sends data), PROCESSOR does the work on its behalf (service provider), SUBJECT = the person. 'Data owner' is an internal role, not GDPR",PII; data owner,D2,False,Data roles & labelling,4
+US classification damage words,"Top Secret = EXCEPTIONALLY GRAVE damage; Secret = SERIOUS ('S=S'); Confidential = damage; 'Classified' = umbrella term, not a level",Commercial labels,D2,False,Data roles & labelling,4
+Privilege creep,"Mover keeps old roles' access ('new job, old keys still on the keyring'); 'privilege' = ANY permission, not just admin. Fix = access reviews + remove access on role change (JML). More specific than 'least privilege'; 'account creep' = not a term",Least privilege,D5,False,,
+Forensic tools,"dd = bit-by-bit disk copy; FTK Imager = imaging (free); EnCase = commercial suite, court-accepted; Autopsy/Sleuth Kit = open-source disk analysis; Volatility = RAM analysis. DBAN = WIPES disks (sanitization, destroys evidence); xcopy = file copy only; ImageMagick = pictures. Process: write blocker → image → hash both → analyse copy → chain of custody",Sanitization tools,D7,False,Evidence & investigations,6
+STRIDE → property,S Spoofing→authentication; T Tampering→integrity; R Repudiation→non-repudiation/accountability; I Info disclosure→confidentiality; D DoS→availability; E Elevation→authorization. 'Touch the logs = Tampering + Repudiation',DREAD (rates),D1,False,Threat modelling,2
+"Trust: one/two-way, transitive","Direction: one-way (only partner accesses you) vs two-way. Spread: TRANSITIVE = passes along chain (A→B→C), NON-TRANSITIVE = stops here. External partner secure default = one-way, non-transitive",Transient (not a term),D5,False,,
+Passive vs active monitoring,"Who creates the traffic? PASSIVE = watches REAL user traffic (SPAN port, tap, RUM). ACTIVE/SYNTHETIC = generates TEST traffic (scripted transactions, pings). 'Real time' doesn't decide it",Signature-based (IDS method),D6,False,,
+Exam reading rules (from LZ test),"1) Match the stem's keyword/category (regulation→law; 'under HIPAA'→PHI; 'interactive'→gamification). 2) Two options true → pick the MOST SPECIFIC (SCP>SSH, PHI>PII, privilege creep>least privilege). 3) Never add facts the stem doesn't give (ransomware backups). 4) Strong technical controls → attack the human (social engineering). 5) 'Multitenant' = public cloud; IaaS+SaaS ≠ hybrid",–,All,False,,
+"RAID levels: purpose, min disks, failures survived","RAID 0 = striping, min 2, survives 0, 100% capacity ('0 = zero protection', speed only). RAID 1 = mirroring, min 2, survives 1 (of 2), 50% ('1 = one twin'). RAID 3/4 = striping + DEDICATED parity disk (3 byte-level, 4 block-level), min 3, survives 1. RAID 5 = striping + DISTRIBUTED parity, min 3, survives 1, loses 1 disk of capacity ('5 = parity spread'). RAID 6 = DOUBLE distributed parity, min 4, survives 2, loses 2 disks ('6 = 5 + one more'). RAID 10 = mirror then stripe, min 4, survives 1 per mirror pair, 50%. Pattern: mirror = 2 disks; single parity = 3; double parity or 1+0 = 4. RAID = availability, NOT a backup",Backups; remote mirroring (site level),D7,False,"BCP, backups & reliability",9
+Wi-Fi security acronyms by JOB,"1) GENERATIONS: WEP (weak, 24-bit IV) → WPA → WPA2 (802.11i) → WPA3. 2) ENGINE inside: WPA = TKIP (RC4, temporary), WPA2 = CCMP (AES), WPA3 = SAE (dragonfly; stops offline cracking, forward secrecy). 'WPA 1-2-3 = T-C-S = Tea, Coffee, Sugar'. 3) HOW you connect: PSK = one shared password (Personal); Enterprise = 802.1X + RADIUS individual logins; OWE = Open With Encryption (no password, cafes). 4) WPS = push-button/8-digit PIN setup, brute-forceable → disable",802.1X (separate IEEE standard),D4,False,Wireless,7
+"NIST SP 800-37 Rev 2 – Risk Management Framework (RMF), 7 steps","1 PREPARE (context, roles, risk strategy – added Rev 2, 2018) → 
+
+2 CATEGORISE (impact low/mod/high by C-I-A; FIPS 199, SP 800-60) → 
+
+3 SELECT (control baseline + scoping/tailoring; SP 800-53 / 800-53B) → 
+
+4 IMPLEMENT (put controls in place + document in system security plan) → 
+
+5 ASSESS (TEST that controls work; SP 800-53A) → 
+
+6 AUTHORISE (Authorising Official ACCEPTS residual risk, grants ATO) → 
+
+7 MONITOR (continuous monitoring; SP 800-137). Hook: 'People Can See I Am Always Watching'","ASSESS = an assessor TESTS controls. AUTHORISE = a management DECISION to accept risk (ATO). MONITOR = ONGOING after go-live. Categorise comes BEFORE Select (can't pick controls until you know how critical the system is). Don't confuse RMF (800-37, the process) with CSF (Identify, Protect, Detect, Respond, Recover + Govern) or ISO 31000/27005.",D1,True,Risk mgmt concepts & frameworks,11
+══ LAWS & ACTS REFERENCE (rows 241–269) ══,"First ask: WHAT data or WHO? Health → HIPAA/HITECH · banks → GLBA · public-company books → SOX · students → FERPA · kids online → COPPA · federal agencies → FISMA · govt records on you → Privacy Act · hacking → CFAA · eavesdropping → ECPA · EU residents → GDPR · cards → PCI DSS (contract). Master hook: 'Match the law to the DATA, not the company'",Summary version: row 228,D1,,,
+"CFAA – Computer Fraud and Abuse Act (1984; amended 1986, 1994, 1996)",Crime to access 'protected' (federal-interest) computers without authorisation; 1994 added malicious code + civil suits; 1996 extended to all computers in interstate commerce. Hook: 'CFAA = the Hacking law',"ECPA (intercepting, not accessing)",D1,False,"Laws, licences & export",5
+ECPA – Electronic Communications Privacy Act (1986),"Crime to INTERCEPT / eavesdrop on electronic communications (email in transit, cell phones). Hook: 'ECPA = Eavesdropping'",CALEA (makes lawful wiretaps possible); CFAA,D1,False,"Laws, licences & export",5
+CALEA – Communications Assistance for Law Enforcement Act (1994),Telecom carriers must BUILD IN the ability for law enforcement to wiretap (with a court order). Hook: 'CALEA = Carriers ALlow Eavesdropping by Authorities',ECPA (forbids eavesdropping),D1,False,"Laws, licences & export",5
+Economic Espionage Act (1996),Theft of TRADE SECRETS is a federal crime; harsher penalties if it benefits a foreign government. Hook: 'Secrets stolen for a spy = EEA',Trade secrets need no registration (row 264),D1,False,"Laws, licences & export",5
+Identity Theft and Assumption Deterrence Act (1998),Makes identity theft a federal crime with the PERSON as victim (not only the bank). Hook: 'ITADA = stealing who you ARE',GLBA (bank privacy),D1,False,"Laws, licences & export",5
+Federal Sentencing Guidelines (1991),"Senior executives personally accountable; 'prudent man rule' (due care); due diligence can REDUCE penalties; negligence needs: a legal duty, failure to meet it, and a causal link to damage. Hook: 'Sentencing = punishment scales with diligence'",SOX (CEO certification),D1,False,"Laws, licences & export",5
+FISMA – Federal Information Security Management Act (2002; Modernization Act 2014),"Federal AGENCIES (and contractors) must run an infosec programme following NIST (RMF 800-37, 800-53); annual assessments; 2014 gave DHS oversight. Hook: 'FISMA = Federal agencies' security homework'","FedRAMP = cloud authorisation PROGRAMME, not a law",D1,False,"Laws, licences & export",5
+Privacy Act (1974),"Limits how FEDERAL agencies collect, use and disclose records about individuals; right to access and correct your records. Hook: 'Privacy Act = the government's records on you'",4th Amendment (searches),D1,False,"Laws, licences & export",5
+4th Amendment (US Constitution),No unreasonable search & seizure by GOVERNMENT without warrant / probable cause; does NOT restrict private employers. Hook: 'Fourth = no Forced entry by the state',Privacy Act; exigent circumstances,D1,False,"Laws, licences & export",5
+USA PATRIOT Act (2001),"EXPANDED government surveillance after 9/11: easier wiretaps (one warrant covers all of a person's devices), ISPs may voluntarily share info, tougher CFAA penalties. Hook: 'PATRIOT = Powers to surveil'",ECPA (restricts surveillance),D1,False,"Laws, licences & export",5
+Cybersecurity Enhancement Act (2014),Tasked NIST with voluntary cybersecurity standards → origin of the NIST Cybersecurity Framework (CSF). Hook: 'Enhancement → the Framework',FISMA 2014 (agencies),D1,False,"Laws, licences & export",5
+HIPAA – Health Insurance Portability and Accountability Act (1996),"Privacy Rule (who may see PHI) + Security Rule (administrative, physical, technical safeguards for ePHI). Applies to COVERED ENTITIES: providers, health plans, clearinghouses. Hook: 'HIPAA = the Rules'",HITECH (adds the teeth); PHI vs PII (row 229),D1,False,"Laws, licences & export",5
+HITECH – Health Information Technology for Economic and Clinical Health Act (2009),Business ASSOCIATES directly liable; BREACH NOTIFICATION (individuals; 500+ → also HHS & media); higher penalties; Business Associate Agreements reinforced. Hook: 'HITECH = the Teeth',HIPAA,D1,False,"Laws, licences & export",5
+GLBA – Gramm-Leach-Bliley Act (1999),"FINANCIAL institutions (banks, insurers, brokers): privacy notices to customers, Safeguards Rule, limits on sharing with third parties. Hook: 'GLBA = Gotta Lock Bank Accounts'",SOX (public-company accounting),D1,False,"Laws, licences & export",5
+SOX – Sarbanes-Oxley Act (2002),PUBLICLY traded companies: accurate financial reporting; CEO/CFO personally certify; internal controls audited (Section 404). Hook: 'SOX = Stock-listed companies' books',GLBA,D1,False,"Laws, licences & export",5
+FERPA – Family Educational Rights and Privacy Act (1974),"STUDENT education records at schools receiving federal funds; parents control until 18, then the student. Hook: 'FERPA = For Every Record of Pupils'",COPPA (kids online),D1,False,"Laws, licences & export",5
+COPPA – Children's Online Privacy Protection Act (1998),"Websites collecting data from children UNDER 13: privacy notice + verifiable PARENTAL consent; FTC enforces. Hook: 'COPPA = Children Online, Parents Permit'",FERPA (school records),D1,False,"Laws, licences & export",5
+CCPA / CPRA – California Consumer Privacy Act (2018) / Privacy Rights Act (2020),"California residents: right to know, delete, correct and opt out of SALE/sharing; CPRA created a state privacy agency. Closest US law to GDPR. Hook: 'CCPA = California's mini-GDPR'",CalOPPA (just post a policy),D1,False,"Laws, licences & export",5
+CalOPPA – California Online Privacy Protection Act (2003),Commercial websites collecting PII from California residents must POST a privacy policy (incl. how they respond to Do Not Track). Hook: 'CalOPPA = Post your Policy',CCPA (consumer rights),D1,False,"Laws, licences & export",5
+State data breach notification laws (all 50 US states),Notify residents when UNENCRYPTED personal info is breached; timing and details vary by state; encryption is usually a safe harbour. Hook: 'State law + unencrypted PII = notify',HITECH (health breaches); GDPR 72 hrs,D1,False,"Laws, licences & export",5
+Copyright + DMCA – Digital Millennium Copyright Act (1998),"Copyright protects EXPRESSION (code, books, music), automatic on creation; life + 70 years (work for hire: 95 yrs from publication or 120 from creation, whichever is first). DMCA: crime to CIRCUMVENT copy protection; ISP 'safe harbour' if infringing content is removed on notice. Hook: 'DMCA = Don't Mess with Copy-protection'",Patent (protects inventions/ideas),D1,False,"Laws, licences & export",5
+Trademark (Lanham Act),"Protects names, logos, slogans that identify a brand; registered with USPTO; 10-year terms, renewable indefinitely. Hook: 'Trademark = the brand's face'",Copyright,D1,False,"Laws, licences & export",5
+Patent,"Protects INVENTIONS (new, useful, non-obvious); must be registered and publicly disclosed; 20 years from filing, then public domain. Hook: 'Patent = Public disclosure for a Period'",Trade secret,D1,False,"Laws, licences & export",5
+Trade secret,"Valuable information kept CONFIDENTIAL (recipes, algorithms); no registration and no expiry while it stays secret; protected by NDAs + Economic Espionage Act. Hook: 'Protected only while secret'","Patent (public, 20 yrs)",D1,False,"Laws, licences & export",5
+ITAR / EAR / Wassenaar (export controls),"ITAR (State Dept) = military items. EAR (Commerce/BIS) = commercial DUAL-USE (encryption, advanced chips). Wassenaar = multinational arrangement (about 40 countries) on arms & dual-use incl. crypto. Hook: 'ITAR = Arms; EAR = Everything else dual-use'. More in row 227",Each other,D1,False,"Laws, licences & export",5
+"GDPR – General Data Protection Regulation (EU, 2018)","Any organisation processing EU residents' personal data, wherever it is. Breach notice to the authority within 72 HOURS; fines up to 4% of global turnover or €20M; rights: access, erasure ('right to be forgotten'), portability; DPO; controller vs processor (row 229). Hook: 'GDPR = 72 hours, 4%, forget me'",1995 Data Protection Directive (replaced),D1,False,"Laws, licences & export",5
+EU–US data transfers,"Safe Harbor (struck down 2015, Schrems I) → Privacy Shield (struck down 2020, Schrems II) → EU-US Data Privacy Framework (2023). Alternatives: Standard Contractual Clauses (SCCs), Binding Corporate Rules (BCRs, within one company group). Hook: 'Harbor sank, Shield broke, Framework now'",GDPR itself,D1,False,"Laws, licences & export",5
+PIPEDA (Canada),Personal Information Protection and Electronic Documents Act: private-sector privacy law in Canada. Hook: 'PIPEDA = Canada's privacy law',GDPR,D1,False,"Laws, licences & export",5
+PCI DSS,"NOT a law: a CONTRACTUAL standard from the card brands (PCI SSC) for anyone storing, processing or transmitting cardholder data; 12 requirements. Hook: 'PCI = card brands' contract, not Congress'","GLBA (an actual law, for banks)",D1,False,"Laws, licences & export",5
+══ OSI PROTOCOLS – FULL LIST BY LAYER (rows 271–277) ══,Sybex/Pete Zerger list. Ask 'what does it work with?': people & apps (7) → format (6) → conversations (5) → ports (4) → IP addresses & routing (3) → MAC & local links (2) → cables & signals (1). Mnemonic top-down: 'All People Seem To Need Data Processing',"Book conflicts: BGP = L3 in Sybex (DestCert says L4, runs on TCP 179); SSL/TLS = L4 in Sybex; Ethernet & 802.11 span L1+L2. On the exam follow Sybex. Summary: row 218",D4,,,
+L7 APPLICATION – what users and apps talk,"Web: HTTP/S · 
+
+Files: FTP, TFTP (UDP 69, no auth) · 
+
+Mail: SMTP (send), POP3, IMAP (receive) · 
+
+Remote login: Telnet (clear text), SSH · 
+
+Manage: SNMP · 
+
+News: NNTP · 
+
+Print: LPD (Line Printer Daemon) · 
+
+Business/commerce: EDI (Electronic Data Interchange), 
+
+SET (Secure Electronic Transaction, old card payments) · 
+
+S-RPC (Secure RPC) · also DNS, DHCP, LDAP. 
+
+Hook: 'Web, Files, Mail, Remote, Manage, News, Print, Shop = things a USER does'",S-RPC (L7) vs plain RPC (L5); SSH is L7 even though it encrypts,D4,False,Network protocols & services,14
+"L6 PRESENTATION – how data LOOKS (format, encrypt, compress)","Text: ASCII, EBCDIC (IBM mainframe text) · 
+
+Images: TIFF, JPEG, GIF · 
+
+Video: MPEG · 
+
+Music: MIDI · plus encryption & compression. 
+
+Hook: 'Presentation = Pictures, Sounds, Text = file FORMATS'. If it's a file type, it's L6",Not protocols in the usual sense – formats,D4,False,Network protocols & services,14
+"L5 SESSION – starts, keeps and ends conversations","SMB (Windows file sharing)
+
+RPC (Remote Procedure Call)
+
+NFS (Network File System, Unix sharing)
+
+SQL (database sessions)
+
+NetBIOS. Circuit-level proxy firewall lives here. 
+
+Hook: 'SNORS' = SMB, NetBIOS, NFS, RPC, SQL – things that hold a session open",FTP/TFTP (L7 file transfer) vs SMB/NFS (L5 file sharing),D4,False,Network protocols & services,14
+L4 TRANSPORT – ports & reliable delivery,"TCP (connection, 3-way handshake)
+
+UDP (connectionless)
+
+
+SSL/TLS. Segments (TCP) / datagrams (UDP)
+
+Hook: 'Two Ugly Spies Talk' = TCP, UDP, SPX, TLS","IPX = L3, SPX = L4 (Novell pair)",D4,False,Network protocols & services,14
+L3 NETWORK – IP addresses & routing,"The 'I' family: IP, ICMP (ping) , GMP (multicast groups), IPsec, IPX (old Novell) · 
+
+Routing: RIP (distance vector, hop count), OSPF (link state), BGP (internet path vector) · 
+
+NAT · SKIP (Simple Key management for Internet Protocols, key exchange for IPsec-era). 
+
+Routers and packet-filter firewalls. Hook: 'I-protocols + Routing + NAT + SKIP'","OSPF = routing protocol, not wireless OFDM (T3 trap); BGP layer conflict (see row 270)",D4,False,Network protocols & services,14
+L2 DATA LINK – MAC addresses & point-to-point links,"ARP (IP→MAC) · 
+
+Point-to-point: SLIP (Serial Line IP, old)
+
+PPP (replaced SLIP; auth via PAP/CHAP/EAP) 
+
+Tunnels: PPTP, L2F (Cisco), L2TP (no encryption → add IPsec) · Old WAN/LAN: FDDI (fibre ring), ISDN. 
+
+Switches & bridges. Hook: 'Anything with L2 or Point-to-Point in its name + ARP + FDDI/ISDN'",L2TP (L2 tunnel) vs IPsec (L3); MAC (L2) vs IP (L3),D4,False,Network protocols & services,14
+"L1 PHYSICAL – cables, connectors, signals","Serial standards: EIA/TIA-232, EIA/TIA-449, V.24, V.35, X.21 · 
+
+High speed: HSSI (High-Speed Serial Interface), SONET (Synchronous Optical Network, fibre) · 
+
+Physical specs of Bluetooth, 802.11 Wi-Fi, Ethernet. Hubs & repeaters. Hook: 'Numbers & cables: V.xx, X.21, EIA/TIA-xxx, HSSI, SONET = L1'",Ethernet/802.11 also define L2 framing,D4,False,Network protocols & services,14
+"Cable types & throughput (UTP categories, coax, fibre)","DECODE THE NAME: '10Base5' = 10 Mbps + BASEband + 5 × 100 m = 500 m; '10Base2' = 10 Mbps, ~200 m (really 185 m); 'T' = Twisted pair (always 100 m); first number = speed (10 / 100 / 1000 Mbps). RULE 1: every twisted-pair cable = 100 m max. RULE 2: UTP speed ×10 per step – CAT3 10 Mbps → CAT5 100 Mbps → CAT5e 1 Gbps → CAT6 10 Gbps (~55 m) → CAT6a 10 Gbps at full 100 m ('a = all the way') → CAT7 shielded. STP = 155 Mbps, 100 m. FIBRE = 2+ Gbps, 2+ km, NO EMI. EMI ladder (worst → best): UTP (high) → STP / thin coax (medium) → thick coax (low) → fibre (none). Install: UTP easiest; thick coax hardest. Hook: '3-5-5e-6 = 10, 100, 1 G, 10 G' and 'Unshielded = Unprotected'","UTP (unshielded, worst near EMI) vs STP (shielded) vs fibre (immune). Exam asks 'which cable for 1 Gbps?' → CAT5e minimum; 'longest/most secure/EMI' → fibre",D4,False,Physical & environmental,8
+NAC – Network Access Control (everything to know),"GOALS: detect/block rogue devices · confirm compliance (patches, AV, firewall on = 'health check') · reduce zero-day attacks · enforce policy network-wide · identity-based access. TIMING: PRE-admission = must be healthy BEFORE joining (stricter); POST-admission = checked after joining, kicked out if non-compliant. AGENTS: agent-based (permanent agent on device – can check deeply AND auto-fix/update); DISSOLVABLE agent (runs once, then removed); AGENTLESS (scans from the network – ports, services, vulns – can't fix the host). FAILING DEVICE → sent to QUARANTINE / REMEDIATION VLAN to get patched. Often built on 802.1X (supplicant → authenticator (switch/AP) → authentication server (RADIUS)), but 802.1X isn't required. Hook: 'NAC = the bouncer: Who are you? Are you healthy? Are you allowed?'","NAT (address translation) · DHCP (hands out IPs) · 802.1X (one way to DO the authentication part) · social engineering (people, not devices)",D4,False,NAC & 802.1X,4
+Asymmetric: WHICH KEY? (secret vs signature),"First ask the GOAL. 
+
+SECRET MESSAGE (confidentiality) → RECIPIENT's keys: encrypt with recipient's PUBLIC, recipient decrypts with own 
+
+PRIVATE. SIGNATURE (integrity + non-repudiation) → SENDER's keys: sign with sender's PRIVATE, anyone verifies with sender's PUBLIC. 
+
+Key counts: 
+asymmetric = 2n (2 people = 4); 
+symmetric = n(n−1)/2 (2 people = 1). 
+
+DSS (FIPS 186-4) = DSA, RSA, ECDSA ('DRE') – not ElGamal. CRL lists certificate SERIAL NUMBERS; OCSP = live check of one cert. Hook: 'Secret → recipient's padlock. Signed → sender's seal.'",Using the sender's public key to decrypt (that's signature verification) · symmetric key-count formula,D3,False,Crypto: which key,5
+Security models: one goal each,"BELL-LAPADULA = CONFIDENTIALITY: no read UP, no write DOWN (military secrets). 
+
+BIBA = INTEGRITY: no read DOWN, no write UP (keep clean data clean). 
+
+CLARK-WILSON = integrity via well-formed transactions + separation of duties; access triple subject→program→object. 
+
+BREWER-NASH = Chinese wall, conflict of interest. 
+
+GRAHAM-DENNING / HRU = how subjects/objects are created, deleted, rights granted. 
+
+No classic model covers AVAILABILITY. Hook: BLP = Locked Papers (no read up); Biba = clean Ink (no read down).","Mixing up the arrows: BLP blocks reading UP, Biba blocks reading DOWN",D3,False,Access control models,11
+Backups: full vs incremental vs differential,"FULL = everything, clears archive bit. INCREMENTAL = changes since LAST backup of any kind → same size each day, fast backup, SLOW restore (full + every incremental), clears archive bit. DIFFERENTIAL = changes since last FULL → grows every day, slower backup, FAST restore (full + latest differential only), doesn't clear archive bit. Hook: 'Incremental = since yesterday; Differential = since Sunday.'",Assuming incrementals grow over the week (that's differential),D7,False,"BCP, backups & reliability",9
+Hashes & crypto attacks quick list,"Hash output is FIXED length whatever the input. 
+MD5 = 128 (broken), 
+SHA-1 = 160 (deprecated), 
+SHA-2 & SHA-3 = 224/256/384/512. 2048 = typical RSA KEY size, not a hash. SSL 2.0/3.0 broken (POODLE), TLS 1.0/1.1 retired, TLS 1.2 OK, TLS 1.3 best. 
+
+ATTACKS: side channel = watch the DEVICE (power, timing, EM/TEMPEST, sound); 
+frequency analysis = count letters in ciphertext (beats substitution, not transposition); 
+brute force = every key; 
+known plaintext = have plaintext+ciphertext pair; 
+MITM = someone in the middle (ARP/DNS spoofing are only ways to get there).",Thinking digest length follows message length · TLS 1.2 as outdated,D3,False,Crypto: modes & attacks,7
