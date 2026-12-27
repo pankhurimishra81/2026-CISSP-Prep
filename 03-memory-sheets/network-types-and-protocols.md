@@ -1,7 +1,7 @@
 # Network types and protocols: which one where
 
 Two maps: (1) network type → protocol, (2) authentication/AAA protocol → job.
-Storage and voice convergence (iSCSI, FCoE, FCIP, RoCE, CXL, VoIP) are covered in
+Fuller strengths/weaknesses for segmentation and converged protocols are in
 [segmentation-and-converged-protocols.md](segmentation-and-converged-protocols.md).
 
 ## 1. Network type → protocol
@@ -28,6 +28,10 @@ Storage and voice convergence (iSCSI, FCoE, FCIP, RoCE, CXL, VoIP) are covered i
 | | BACnet | Building automation (HVAC, lights) | Weak auth; isolate the building network | **B**uilding **AC**net |
 | | CAN bus | Vehicles, machinery | No authentication; physical access = control | Cars talk CAN |
 | Voice / video | SIP (signalling), RTP/SRTP (media), H.323 | IP telephony | SIPS (TLS) for signalling + SRTP for media; toll fraud, vishing, SPIT | SIP sets up, SRTP carries |
+| Data centre / HPC fabric | InfiniBand (IB) | Native high-speed, ultra-low-latency fabric with its own switches; supercomputers, AI clusters | RDMA bypasses the OS, so host controls don't see it; isolate with partitions (P_Keys), physical security, keep it off general networks | IB = the supercomputer's private highway |
+| | RoCE (InfiniBand over Ethernet) | RDMA carried over Ethernet; same low latency on standard switches (named in the 2024 outline) | RDMA bypasses OS controls; segment on dedicated VLANs/fabric, no route to user networks | RoCE = IB riding Ethernet |
+| Inside the server | CXL (Compute Express Link) | Runs over PCIe; shares and pools memory between CPUs, GPUs and accelerators (new in the 2024 outline) | Memory snooping or tampering between devices; use CXL IDE (integrity and data encryption) and device authentication | CXL = memory sharing inside the box |
+| Storage | iSCSI / FCoE / FCIP | iSCSI and FCIP are routable over IP; FCoE stays in the data centre | iSCSI: mutual CHAP + IPsec; FCIP: IPsec on the tunnel; FCoE: zoning, VLANs | FCoE stays home, FCIP travels |
 
 ### Fast exam reads
 
@@ -42,6 +46,10 @@ Storage and voice convergence (iSCSI, FCoE, FCIP, RoCE, CXL, VoIP) are covered i
 | HVAC / lighting control | BACnet |
 | Remote site, **high latency** | Satellite (GEO) |
 | Carrier WAN, sensitive traffic | MPLS **+ IPsec** |
+| AI/HPC cluster, lowest latency between servers | InfiniBand, or RoCE if it must run on Ethernet |
+| Direct memory access that bypasses the OS | RDMA (InfiniBand / RoCE) |
+| CPUs and accelerators sharing memory inside a server | CXL |
+| Block storage to a site 500 km away over IP | FCIP (or iSCSI), not FCoE |
 
 ## 2. Authentication / AAA protocols: pick the door first
 
