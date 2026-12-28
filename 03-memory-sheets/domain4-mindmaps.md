@@ -1,0 +1,454 @@
+# Domain 4 mind maps (text version)
+
+Live, easier-to-read version: https://claude.ai/artifact/81ge1sMSrBuacECuEbim8s
+
+## OSI model, layer by layer
+Hook: Please Do Not Throw Sausage Pizza Away (1→7)
+- 7 Application
+  - PDU: data. Address: names, URLs
+  - Devices
+    - Application firewall, WAF, application proxy, gateway
+  - Protocols and ports
+    - HTTP 80 / HTTPS 443, DNS 53, DHCP 67/68
+    - SMTP 25/587/465, IMAP 143/993, POP3 110/995
+    - SSH 22, Telnet 23, FTP 20/21, TFTP 69
+    - SNMP 161/162, LDAP 389 / LDAPS 636
+  - Attacks
+    - SQL injection, XSS, DNS poisoning, phishing
+  - Defences
+    - WAF, input validation, DNSSEC, secure coding
+  - Hook: a user task (transfer, mail, name) = L7
+- 6 Presentation
+  - Formats and encoding
+    - ASCII, EBCDIC, MIME
+    - JPEG, GIF, TIFF, MPEG, MIDI
+  - Encryption and compression (TLS listed here in some books)
+  - Attacks
+    - Encoding and format tricks, malformed files
+  - Defences
+    - Canonicalisation, file-type validation
+- 5 Session
+  - Protocols
+    - NetBIOS, RPC, SMB, NFS, SQL (exam lists)
+  - Devices
+    - Circuit proxy firewall (SOCKS)
+  - Attacks
+    - Session hijacking, session fixation
+  - Defences
+    - New session ID after login, timeouts, TLS
+  - Hook: SQL, RPC and NFS hold a conversation
+- 4 Transport
+  - PDU: segment (TCP) / datagram (UDP). Address: port
+  - TCP
+    - Reliable, connection-oriented
+    - Handshake: SYN → SYN/ACK → ACK
+    - Flags: SYN, ACK, FIN, RST, PSH, URG
+  - UDP
+    - Connectionless, fast: DNS, VoIP, streaming
+  - Also listed: SSL/TLS, SPX
+  - Attacks
+    - SYN flood, port scanning, LAND, session hijacking
+  - Defences
+    - SYN cookies, stateful firewall, rate limiting
+- 3 Network
+  - PDU: packet. Address: IP (logical)
+  - Devices
+    - Routers, L3 switches, packet-filtering firewalls
+  - Protocols
+    - IPv4/IPv6, ICMP (ping), IGMP, IPsec, NAT
+    - Routing: RIP (distance vector), OSPF (link state), BGP (internet)
+  - Attacks
+    - IP spoofing, smurf, ping of death, teardrop
+    - Route hijacking (BGP)
+  - Defences
+    - Ingress/egress filtering, ACLs, RPKI, routing authentication
+- 2 Data link
+  - PDU: frame. Address: MAC (48-bit)
+  - Sublayers: LLC (upper), MAC (lower)
+  - Devices
+    - Switches, bridges, wireless access points
+  - Protocols
+    - ARP, PPP, L2TP, PPTP, L2F
+    - 802.1Q (VLAN tags), 802.1X (port NAC)
+    - PAP, CHAP, EAP (PPP authentication)
+  - Attacks
+    - ARP poisoning, MAC flooding, MAC spoofing
+    - VLAN hopping (switch spoofing, double tagging)
+  - Defences
+    - Dynamic ARP Inspection, port security
+    - Disable auto-trunking, unused native VLAN
+- 1 Physical
+  - PDU: bits
+  - Media
+    - Wired: twisted pair, coaxial, fibre optic
+    - Wireless: radio, infrared, microwave
+  - Topologies
+    - Bus, star, ring, mesh (most resilient), tree
+  - Collision handling
+    - CSMA/CD: wired Ethernet (detect)
+    - CSMA/CA: Wi-Fi (avoid)
+  - Devices
+    - Hubs, repeaters, concentrators, modems
+  - Standards
+    - EIA/TIA-232, X.21, SONET, HSSI, Ethernet and 802.11 physical layers
+  - Attacks
+    - Wiretapping, jamming, EMI, emanations
+  - Defences
+    - Fibre, shielding/TEMPEST, locked closets, conduits
+- TCP/IP model mapping
+  - Application = OSI 5, 6, 7
+  - Transport (host-to-host) = OSI 4
+  - Internet = OSI 3
+  - Network access (link) = OSI 1, 2
+  - Hook: find the address type: MAC = L2, IP = L3, port = L4, name = L7
+
+## Networking
+Hook: WAN, wireless, addressing, convergence, authentication, attacks, virtualisation, tools
+- WAN
+  - Switching
+    - Circuit switching: dedicated path (PSTN, ISDN)
+    - Packet switching: shared path (X.25, Frame Relay, ATM, MPLS)
+  - X.25
+    - Old packet switching with heavy error checking
+  - Frame Relay
+    - PVC/SVC virtual circuits, CIR (committed rate)
+  - ATM
+    - Fixed 53-byte cells, built-in QoS
+  - MPLS
+    - Label switching, fast, logical separation
+    - No encryption: add IPsec
+  - SD-WAN
+    - Central controller manages links; protect the controller
+- Wireless
+  - Wi-Fi 802.11
+    - a (5 GHz), b/g (2.4 GHz), n (both), ac (5 GHz), ax (Wi-Fi 6)
+  - Encryption evolution
+    - WEP: RC4, weak IV, broken
+    - WPA: TKIP, interim fix, deprecated
+    - WPA2: AES-CCMP; KRACK on the handshake
+    - WPA3: SAE (Dragonfly), forward secrecy; 192-bit Enterprise mode
+  - Modes
+    - Personal: pre-shared key
+    - Enterprise: 802.1X + RADIUS
+  - EAP types
+    - EAP-TLS: certificates both sides, strongest
+    - PEAP, EAP-TTLS: TLS tunnel, server certificate
+    - LEAP: weak, avoid
+  - Attacks
+    - Evil twin, rogue AP, deauthentication, war driving, jamming
+  - Other wireless
+    - 802.16 WiMAX (metro area)
+    - Cellular: GSM/CDMA → 4G LTE → 5G
+    - Microwave: line of sight
+    - Bluetooth, Zigbee, NFC (see network types sheet)
+- IP addressing
+  - IPv4 vs IPv6
+    - IPv4: 32-bit, dotted decimal, broadcast exists
+    - IPv6: 128-bit hex, no broadcast, anycast, IPsec support built in
+    - IPv6: NDP replaces ARP, ::1 loopback, fe80:: link-local
+  - IPv4 classes
+    - A: 1–126 (/8), B: 128–191 (/16), C: 192–223 (/24)
+    - D: 224–239 multicast, E: 240+ experimental
+  - Private ranges (RFC 1918)
+    - 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+  - Special
+    - 127.0.0.0/8 loopback, 169.254.0.0/16 APIPA
+  - Casting
+    - Unicast 1:1, multicast 1:group, broadcast 1:all, anycast 1:nearest
+- Converged protocols
+  - VoIP
+    - SIP signalling + RTP media; secure with SIPS + SRTP
+    - Attacks: toll fraud, vishing, SPIT, eavesdropping
+  - Storage
+    - iSCSI: routable over IP; mutual CHAP + IPsec
+    - FCoE: Layer 2, data centre only, not routable
+    - FCIP: Fibre Channel tunnelled over IP between sites
+  - High-performance
+    - InfiniBand / RoCE: RDMA, bypasses the OS
+    - CXL: memory sharing inside the server
+- Network authentication
+  - PAP: clear-text password, avoid
+  - CHAP: challenge-response hash, periodic re-authentication
+  - EAP: framework for many methods
+  - PEAP: EAP inside a TLS tunnel
+  - 802.1X roles
+    - Supplicant (client) → authenticator (switch/AP) → authentication server (RADIUS)
+- Network attacks
+  - Phases
+    - Reconnaissance: whois, DNS, scanning
+    - Enumeration: services, users, shares
+    - Vulnerability analysis
+    - Exploitation
+  - Eavesdropping / sniffing
+    - Defence: encryption, switched networks
+  - SYN flood
+    - Half-open connections; defence: SYN cookies
+  - IP spoofing
+    - Defence: ingress/egress filtering
+  - DoS / DDoS variants
+    - Smurf: ICMP to broadcast, amplified
+    - Fraggle: UDP version of smurf
+    - Ping of death: oversized ICMP
+    - Teardrop: overlapping fragments
+    - LAND: same source and destination
+    - Amplification: DNS, NTP, memcached
+  - Man-in-the-middle
+    - ARP poisoning (defence: DAI), DNS poisoning (defence: DNSSEC)
+    - Session hijacking
+- Virtualisation and SDN
+  - VLAN
+    - 802.1Q tags, logical segmentation
+    - Hopping: switch spoofing, double tagging
+  - VXLAN
+    - Layer 2 overlay inside UDP; spans sites
+  - SDN
+    - Planes: application → control (controller) → data/infrastructure
+    - Northbound API: apps ↔ controller (REST)
+    - Southbound API: controller ↔ devices (OpenFlow)
+    - Protect the controller: single point of control
+  - NFV
+    - Firewalls, routers, load balancers as software
+- Common commands
+  - ipconfig / ifconfig: local IP settings
+  - ping: ICMP echo, reachability
+  - traceroute / tracert: path, uses TTL
+  - whois: domain registration details
+  - dig / nslookup: DNS queries
+  - netstat: open connections and ports
+  - nmap: port states open, closed, filtered, unfiltered
+  - arp -a: ARP cache
+  - tcpdump / Wireshark: packet capture
+
+## Network defence
+Hook: layers from the perimeter to the endpoint
+- Defence in depth
+  - Several independent layers; no single point of failure
+  - Preventive + detective + corrective at each layer
+- Segmentation and partitioning
+  - Network perimeter
+    - Edge firewall, ingress/egress filtering
+  - DMZ / screened subnet
+    - Public servers between two firewalls, or a three-legged firewall
+  - Bastion host
+    - Hardened, exposed system; minimal services
+  - Proxy
+    - Forward proxy: users out to the internet
+    - Reverse proxy: internet in to servers
+  - NAT / PAT
+    - Static NAT 1:1, dynamic NAT pool, PAT many:1 via ports
+    - Hides internal addresses; not a security control by itself
+  - Other segmentation
+    - VLANs, micro-segmentation, air gap, out-of-band management
+- Firewalls
+  - Types (generations)
+    - Packet filter: L3/4, stateless ACLs, fast
+    - Stateful: state table, allows only replies
+    - Circuit proxy: L5, validates sessions (SOCKS)
+    - Application proxy: L7, deep content, slower
+    - NGFW: app-aware, IPS, user identity, TLS inspection
+  - Specialised
+    - WAF: HTTP, SQLi/XSS
+    - Host-based: last line on each device
+  - Architectures
+    - Screened host, screened subnet, dual-homed, multi-homed
+  - Rule base
+    - Default deny, implicit deny at the end
+    - Specific rules before general rules
+    - Ingress and egress rules
+  - Hook: Packet (3) → Stateful (3–4) → Circuit (5) → Application (7) → NGFW (all)
+- Inspection: IDS / IPS
+  - IDS vs IPS
+    - IDS: passive, alerts only, out of band
+    - IPS: inline, blocks; false positives can stop business
+  - Location
+    - Host-based (HIDS): files, logs, processes on one host
+    - Network-based (NIDS): traffic on a segment
+  - Deployment
+    - In-line (IPS)
+    - Mirror / SPAN / promiscuous / TAP (IDS)
+  - Detection methods
+    - Pattern / signature: signature analysis, stateful matching; known attacks only
+    - Anomaly: statistical, protocol, traffic; catches zero-days, more false positives
+    - Heuristic / behaviour-based
+  - Allow and deny lists
+    - Allowlist: only approved runs; blocklist: known bad blocked
+  - Sandbox
+    - Detonates suspicious files in isolation
+  - Honeypots and honeynets
+    - Decoys to detect and study attackers
+    - Enticement OK, entrapment not; isolate from production
+  - Ingress vs egress
+    - Ingress: block spoofed and unwanted inbound
+    - Egress: stop spoofing out, catch exfiltration (DLP)
+- Monitoring
+  - SIEM: correlation; needs NTP time sync
+  - NetFlow / IPFIX: who talked to whom, how much
+  - UEBA: behaviour baselines per user
+  - Full packet capture: content, heavy
+- Endpoint security
+  - Host firewall, EDR/XDR, anti-malware
+  - Application allowlisting, DLP, full-disk encryption
+  - Patching, hardening baselines, MDM for mobiles
+- Network access control
+  - Pre-admission: posture check before access
+  - Post-admission: monitor after access
+  - Agent vs agentless
+  - Quarantine / remediation VLAN
+  - MAC authentication bypass is weak: MACs can be spoofed
+
+## Remote access
+Hook: VPN = tunnelling + encryption
+- Tunnelling
+  - GRE
+    - Encapsulates many protocols; no encryption
+  - PPTP
+    - Layer 2, MPPE/RC4; weak, obsolete
+  - L2TP
+    - Layer 2, UDP 1701, no encryption on its own
+    - L2TP/IPsec adds encryption
+  - Split vs full tunnel
+    - Split: internet traffic bypasses corporate inspection
+    - Full: all traffic through HQ; safer, slower
+- IPsec (Layer 3)
+  - Authentication Header (AH)
+    - Integrity + origin authentication, no confidentiality
+    - Protocol 51; breaks with NAT
+  - Encapsulating Security Payload (ESP)
+    - Confidentiality + integrity
+    - Protocol 50
+  - Modes
+    - Transport: protects payload; host to host
+    - Tunnel: protects the whole packet; gateway to gateway
+  - IKE
+    - Key exchange with Diffie-Hellman; UDP 500, NAT-T 4500
+    - IKEv2: faster, supports mobility
+  - Security association (SA)
+    - One-way; identified by SPI; two per connection
+  - Hook: ESP + tunnel = site-to-site VPN
+- Other VPN and remote options
+  - SSL/TLS VPN
+    - Port 443, works through firewalls
+    - Clientless (browser portal) or full tunnel client
+  - SOCKS
+    - Circuit-level proxy (Layer 5)
+  - SSH
+    - Port 22; encrypted shell, port forwarding, mutual authentication
+  - ZTNA
+    - Per-application access after verifying identity and device; replaces flat VPN access
+- Remote authentication
+  - RADIUS
+    - UDP 1812/1813; encrypts the password only
+    - Network access: Wi-Fi, VPN, 802.1X
+  - TACACS+
+    - TCP 49; encrypts everything; separates AAA
+    - Device administration, per-command authorisation
+  - Diameter
+    - RADIUS successor; TCP/SCTP 3868, TLS; mobile/4G networks
+  - Hook: RADIUS lets users pass; TACACS+ watches admins tinker
+- Remote management
+  - SNMP
+    - UDP 161/162; v1/v2c community strings in clear text
+    - Use SNMPv3: authentication + encryption
+  - Telnet
+    - Port 23, clear text: replace with SSH
+  - RDP
+    - Port 3389; never expose directly; use VPN/gateway + MFA
+  - Jump host / bastion
+    - Single controlled, logged entry point for admins
+  - Out-of-band management
+    - Separate path that works when production is down
+- Securing remote access
+  - MFA, posture checks (NAC), least privilege
+  - Session timeouts, logging and monitoring
+  - Vendor access: just-in-time, monitored, covered by an ISA
+
+## Modern network architecture (2024 outline, 4.1)
+Hook: the topics newer than the DestCert maps
+- Transport architecture
+  - Planes
+    - Data plane: forwards user traffic
+    - Control plane: routing decisions (OSPF, BGP)
+    - Management plane: admin access (SSH, SNMP)
+  - Switching
+    - Cut-through: forwards after the destination address; fast, no error check
+    - Store-and-forward: checks the whole frame (CRC); slower, safer
+- Performance metrics
+  - Bandwidth: capacity
+  - Throughput: what actually gets through
+  - Latency: delay
+  - Jitter: variation in delay (bad for VoIP)
+  - Signal-to-noise ratio: signal quality
+  - Fix with QoS and traffic shaping
+- Traffic flows
+  - North-south: in and out of the data centre (perimeter sees it)
+  - East-west: server to server inside (needs micro-segmentation)
+- Segmentation
+  - Physical
+    - In-band, out-of-band, air-gapped (USB is the bridge)
+  - Logical
+    - VLAN, VPN, VRF (separate routing tables), virtual domains (firewall contexts)
+  - Micro-segmentation
+    - Overlays / encapsulation (VXLAN)
+    - Distributed firewalls, routers, IDS/IPS
+    - Zero trust: verify every request
+- Edge networks
+  - Ingress and egress filtering
+  - Peering: direct BGP exchange; risk of route leaks; use RPKI
+  - Edge computing: physical tampering risk; attestation
+- Wireless and cellular
+  - 4G / 5G: 5G conceals SUPI as SUCI, network slicing
+  - Satellite: GEO high latency, LEO lower; encrypt
+- Content distribution networks
+  - Edge caching, performance, absorbs DDoS
+- Software-defined
+  - SDN: central controller and APIs
+  - SD-WAN: centrally managed WAN overlay
+  - NFV: network functions as software
+- Virtual private cloud
+  - Security groups: stateful, per instance
+  - Network ACLs: stateless, per subnet
+  - Shared responsibility: the customer configures them
+- Monitoring and management
+  - Network observability: logs, metrics, traces
+  - Traffic flow and shaping
+  - Capacity management
+  - Fault detection and handling
+- Multilayer protocols
+  - DNP3 and similar carry data across layers
+  - Risk: covert channels, filters bypassed inside encapsulation
+
+## Components and secure channels (4.2, 4.3)
+Hook: keep it running, keep it physical, keep channels encrypted
+- Operation of infrastructure
+  - Redundant power: dual PSUs, UPS, generator
+  - Warranty and support SLAs (replacement times)
+  - Spares, redundancy, no single point of failure
+- Transmission media
+  - Copper
+    - UTP / STP: 100 m limit, EMI, crosstalk
+    - Coaxial: shielded, older
+  - Fibre
+    - Single-mode: long distance; multimode: short
+    - No EMI, no emanations, hard to tap unnoticed
+  - Signal problems
+    - Attenuation, crosstalk, EMI/RFI, noise
+  - Physical security of media
+    - Locked closets, conduits, cable inspection
+- Network access control
+  - Physical and virtual solutions
+  - 802.1X, posture assessment, quarantine VLAN
+- Endpoint security
+  - Host-based firewall, EDR, anti-malware, hardening
+- Voice, video and collaboration
+  - VoIP: SIPS + SRTP, voice VLAN
+  - Conferencing: passcodes, waiting rooms, authenticated joining, E2EE
+  - Meeting-room devices: treat as IoT; patch and segment
+- Remote access (admin functions)
+  - Jump host with MFA, session recording, out-of-band path
+- Data communications
+  - Backhaul networks: provider-owned, treat as untrusted, encrypt
+  - Satellite: high latency, wide interception, encrypt
+- Third-party connectivity
+  - Telecom providers: MPLS doesn't encrypt; add IPsec
+  - Hardware support: vendor access just-in-time, monitored, MFA
+  - Agreements: ISA (technical security), MOU, SLA
