@@ -1,46 +1,65 @@
-# CISSP Prep
+# 2026 CISSP Prep
 
-Everything from my CISSP preparation in one place. Exam: **29 Dec 2026, 12:00 PM, Pune** (2024 exam outline).
+My complete CISSP preparation: plan, notes, memory sheets, mind maps and every practice-test miss, shared free for anyone preparing.
 
-## What to read when
+**Result: passed on the first attempt, 29 Dec 2026**, after a one-month plan (~150–180 hours, ~3,000 practice questions). Everything here follows the **2024 exam outline**; a new outline takes effect on 15 April 2027, so check which one applies to your date.
 
-| When | Read |
+## Start here
+
+| If you want… | Read |
 | --- | --- |
-| **Before any practice test** (5 min) | [Traps and question decoding](02-exam-strategy/traps-and-question-decoding.md) → [Hooks by theme](05-misses/hooks-by-theme.md) |
-| **Revision by domain** | [Last-minute revision notes](01-last-minute/revision-notes.md) (all 8 domains + 28 Dec checklist) |
-| **Scenario questions** ("what FIRST / BEST") | [Action selection guide](02-exam-strategy/action-selection-guide.md) · [Exam mindset rules](02-exam-strategy/exam-mindset.md) |
-| **Memory blocks** | [Crypto](03-memory-sheets/crypto.md) · [Ports and OSI](03-memory-sheets/ports-and-osi.md) · [Ports table](03-memory-sheets/ports-table.md) · [Attacks](03-memory-sheets/attacks-and-countermeasures.md) · [Networking quick ref](03-memory-sheets/networking-quick-ref.md) · [Segmentation & converged protocols](03-memory-sheets/segmentation-and-converged-protocols.md) · [Network types & AAA protocols](03-memory-sheets/network-types-and-protocols.md) · [Domain 4 mind maps](03-memory-sheets/domain4-mindmaps.md) |
-| **Looking up a term** | [Glossary](04-concepts/glossary.md) · [Key concepts](04-concepts/key-concepts.md) · [Concept explainers](04-concepts/concept-explainers.md) |
-| **After a test** | [24 Dec test review](05-misses/2026-12-24-test-review.md) · [All test misses](05-misses/test-misses.md) · [Review queue](05-misses/review-queue.md) |
-| **28–29 Dec** | [Exam day tips](02-exam-strategy/exam-day-tips.md) |
-| **Progress** | [Scores](06-plan-and-progress/scores.md) · [Study plan](06-plan-and-progress/study-plan.md) |
+| The full story: plan, resources, cost, tips | [How I passed](00-start-here/how-i-passed.md) |
+| A plan you can copy | [30-day plan template](00-start-here/30-day-plan-template.md) |
+| How to think on scenario questions | [Traps and question decoding](02-exam-strategy/traps-and-question-decoding.md) · [Action selection guide](02-exam-strategy/action-selection-guide.md) · [Exam mindset](02-exam-strategy/exam-mindset.md) |
+| The last day and exam morning | [Final-day checklist](02-exam-strategy/final-day-checklist.md) · [Exam day tips](02-exam-strategy/exam-day-tips.md) |
+
+## Revise by topic
+
+| Area | Files |
+| --- | --- |
+| **All 8 domains, condensed** | [Last-minute revision notes](01-last-minute/revision-notes.md) |
+| **Memory sheets** | [Crypto](03-memory-sheets/crypto.md) · [Ports and OSI](03-memory-sheets/ports-and-osi.md) · [Ports table](03-memory-sheets/ports-table.md) · [Attacks and countermeasures](03-memory-sheets/attacks-and-countermeasures.md) · [Networking quick ref](03-memory-sheets/networking-quick-ref.md) · [Segmentation and converged protocols](03-memory-sheets/segmentation-and-converged-protocols.md) · [Network types and AAA protocols](03-memory-sheets/network-types-and-protocols.md) |
+| **Domain 4 mind maps** | [Six mind maps: OSI, networking, defence, remote access, modern architecture, components](03-memory-sheets/domain4-mindmaps.md) |
+| **Concepts** | [Glossary](04-concepts/glossary.md) · [Key concepts by domain](04-concepts/key-concepts.md) · [Concept explainers](04-concepts/concept-explainers.md) · [Final-week explainers](04-concepts/final-week-explainers.md) (port states, OSI derivation, firewall types, FCoE/FCIP, PASTA/STRIDE/DREAD, STIX/TAXII/TLP, frameworks and laws, FISMA vs FedRAMP, data roles, AAA protocols, CDP) |
+
+## Learn from my mistakes
+
+371 logged misses from about 3,000 practice questions. Most were reading and judgment, not knowledge, which is the most useful thing in this repo.
+
+| File | What's in it |
+| --- | --- |
+| [Hooks by theme](05-misses/hooks-by-theme.md) | One-line memory hooks grouped by trap; read before any practice test |
+| [All test misses](05-misses/test-misses.md) | Every miss by domain: what I chose, the correct answer, the lesson, the hook |
+| [24 Dec test review](05-misses/2026-12-24-test-review.md) · [27 Dec test review](05-misses/2026-12-27-test-review.md) | Two full tests broken down by concept and trap |
+| [Review queue](05-misses/review-queue.md) | Weak themes ranked by how often I missed them |
+
+## Plan and progress
+
+[Study plan](06-plan-and-progress/study-plan.md) (my actual day-by-day plan) · [Scores](06-plan-and-progress/scores.md) (every full test, 60% → 76%)
+
+## Tracker
+
+[tracker/CISSP-Study-Tracker.xlsx](tracker/CISSP-Study-Tracker.xlsx) with one CSV per tab in [tracker/csv](tracker/csv): plan, glossary, key concepts, exam mindset, ports, test misses and review queue. Copy the Test Misses columns to start your own miss log.
 
 ## Folder structure
 
 ```
-01-last-minute/        Revision notes for all 8 domains, final checklist
-02-exam-strategy/      Action selection, mindset rules, traps, synonyms, exam-day tips
-03-memory-sheets/      Crypto, ports/OSI, attacks, networking, network types & AAA protocols
-04-concepts/           Glossary, key concepts by domain, concept explainers
-05-misses/             Every logged miss, hooks by theme, weak-theme review queue
-06-plan-and-progress/  Day-by-day plan and scores
-tracker/               Tracker export (.xlsx) and one CSV per tab
+00-start-here/         How I passed, 30-day plan template
+01-last-minute/        Revision notes for all 8 domains
+02-exam-strategy/      Traps, action selection, mindset, exam-day tips, final-day checklist
+03-memory-sheets/      Crypto, ports/OSI, attacks, networking, AAA protocols, Domain 4 mind maps
+04-concepts/           Glossary, key concepts, concept explainers
+05-misses/             Every logged miss, test reviews, hooks by theme, review queue
+06-plan-and-progress/  Study plan and scores
+tracker/               Tracker export (.xlsx) and CSVs
 ```
 
-## Live versions
+## Resources I used
 
-The repo is a snapshot taken 25 Dec 2026. The live, editable versions are in Claude:
+[Sybex CISSP Official Study Guide](https://amzn.in/d/0d4gwwfO) · Wiley test bank · LearnZapp · [Pete Zerger (Inside Cloud and Security)](https://www.youtube.com/@InsideCloudAndSecurity) · [Destination Certification](https://www.youtube.com/@destcert) mind maps · [RooCloud](https://www.youtube.com/@roocloud) (Domain 4) · Udemy (1,200 CISSP questions, 6 exams) · CertPreps · Claude as a study partner · [ISC2 CISSP exam outline](https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline)
 
-| Item | Link |
-| --- | --- |
-| CISSP Study Tracker (sheet) | https://claude.ai/artifact/3rnExSB2neswawLohJKo1E |
-| Domain 4 mind maps | https://claude.ai/artifact/81ge1sMSrBuacECuEbim8s |
-| Last-minute revision notes | https://claude.ai/artifact/DHSBNgNSM2hfbwACT5bsH6 |
-| Action selection guide | https://claude.ai/artifact/Ebqhzua55JdzKiUTjZWzSq |
-| Memory sheet 1: Cryptography | https://claude.ai/artifact/NLRXnzekBDWTKnfEbXZhQp |
-| Memory sheet 2: Ports and OSI | https://claude.ai/artifact/WU5bj32Fev3aLQfMCHPRMy |
-| Memory sheet 3: Attacks | https://claude.ai/artifact/KGQKzVGUDAfgpACH5844xi |
+## A note on accuracy
 
-## Sources used
+These are my study notes, checked against the sources above but not an official ISC2 product. Some practice-question answer keys are debatable, and those are marked. If you spot a mistake, open an issue.
 
-Sybex OSG · Wiley test bank · LearnZapp (ISC2 official app) · DestCert mindmaps · Pete Zerger videos, 2024 amendments and "100 Important Topics" · Udemy (Six Practice Tests; Thor Pedersen Complex #4) · CertPreps · [ISC2 CISSP Exam Outline](https://www.isc2.org/Certifications/cissp/Certification-Exam-Outline)
+Good luck. You are here to win it, and you will win it.

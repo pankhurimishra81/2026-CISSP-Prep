@@ -52,13 +52,13 @@ DDoS,Distributed Denial of Service,"DoS launched from many sources, often a botn
 DEP,Data Execution Prevention,Marks memory regions non-executable to block injected code,D3,True,,
 DES,Data Encryption Standard,Old symmetric cipher with 56-bit key; broken,D3,True,Crypto: modes & attacks,7
 DH,Diffie-Hellman,Key exchange: two parties agree on a shared secret over an insecure channel; no authentication on its own,D3,True,Crypto: key counts,3
-DKIM,DomainKeys Identified Mail,Digitally signs email so receivers can verify the sending domain,D4,True,Network protocols & services,14
+DKIM,DomainKeys Identified Mail,Digitally signs email so receivers can verify the sending domain,D4,True,Network protocols & services,15
 DLP,Data Loss Prevention,"Detects and blocks sensitive data leaving the organization (network, endpoint, cloud)",D2,True,"Firewalls, IDS & filtering",7
-DMARC,"Domain-based Message Authentication, Reporting and Conformance",Email policy using SPF and DKIM; tells receivers what to do with spoofed mail,D4,True,Network protocols & services,14
+DMARC,"Domain-based Message Authentication, Reporting and Conformance",Email policy using SPF and DKIM; tells receivers what to do with spoofed mail,D4,True,Network protocols & services,15
 DMZ,Demilitarized Zone (screened subnet),Buffer network for public-facing servers between internet and internal LAN,D4,True,Segmentation & NAT,13
 DNS,Domain Name System,Resolves names to IP addresses (port 53),D4,True,,
-DNSSEC,DNS Security Extensions,Digitally SIGNS DNS records: integrity and authenticity; stops cache poisoning. Does NOT encrypt,D4,True,Network protocols & services,14
-DoH,DNS over HTTPS,ENCRYPTS DNS queries for privacy (confidentiality); DoT = DNS over TLS,D4,True,Network protocols & services,14
+DNSSEC,DNS Security Extensions,Digitally SIGNS DNS records: integrity and authenticity; stops cache poisoning. Does NOT encrypt,D4,True,Network protocols & services,15
+DoH,DNS over HTTPS,ENCRYPTS DNS queries for privacy (confidentiality); DoT = DNS over TLS,D4,True,Network protocols & services,15
 DoS,Denial of Service,Attack that makes a resource unavailable,D4,True,,
 DPDP,"Digital Personal Data Protection Act (India, 2023)",India's personal data protection law,D1,True,,
 DPO,Data Protection Officer,GDPR role that oversees data protection compliance,D2,True,,
@@ -138,7 +138,7 @@ OAuth,Open Authorization (2.0),AUTHORIZATION only: delegated access without shar
 OCSP,Online Certificate Status Protocol,REAL-TIME revocation check for one certificate. Stapling = server attaches the CA's response,D3,True,,
 OCTAVE,"Operationally Critical Threat, Asset, and Vulnerability Evaluation",Self-directed organizational risk assessment method (Carnegie Mellon),D1,True,Risk mgmt concepts & frameworks,11
 OIDC,OpenID Connect,AUTHENTICATION layer on OAuth 2.0 using JSON/JWT tokens ('Sign in with Google'),D5,True,Identity federation,8
-OSI,Open Systems Interconnection model,"7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application",D4,True,Network protocols & services,14
+OSI,Open Systems Interconnection model,"7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application",D4,True,Network protocols & services,15
 OSINT,Open-Source Intelligence,Intelligence gathered from publicly available sources,D6,True,,
 OTP,One-Time Password,Single-use password: HOTP (counter-based) or TOTP (time-based),D5,True,,
 OWASP,Open Worldwide Application Security Project,Community publishing the OWASP Top 10 web application risks (#1 Broken Access Control),D8,True,,
@@ -176,7 +176,7 @@ SCADA,Supervisory Control and Data Acquisition,ICS type that monitors and contro
 SCAP,Security Content Automation Protocol,"NIST suite including CVE, CVSS, CPE, CCE, XCCDF, OVAL for automated compliance",D6,True,Scanners & vuln mgmt,4
 SCRM,Supply Chain Risk Management,"Managing risk from vendors, suppliers and their vendors (fourth parties)",D1,True,Third-party & vendor mgmt,6
 SDLC,Software Development Life Cycle,Phases from requirements to disposal; fixing security at requirements/design is cheapest,D8,True,,
-SDN,Software-Defined Networking,"Separates control plane from data plane for central, programmable management",D4,True,Network protocols & services,14
+SDN,Software-Defined Networking,"Separates control plane from data plane for central, programmable management",D4,True,Network protocols & services,15
 SHA,Secure Hash Algorithm,Hash family: SHA-2 and SHA-3 current; SHA-1 deprecated,D3,True,,
 SIEM,Security Information and Event Management,"Centralizes, correlates and alerts on logs",D7,True,"Firewalls, IDS & filtering",7
 SLA,Service Level Agreement,"Measurable service commitments (e.g., 99.9% uptime) with penalties",D1,True,Third-party & vendor mgmt,6
@@ -188,9 +188,9 @@ SOC 1/2/3,System and Organization Controls reports,"SOC 1 = financial reporting;
 SoD,Separation of Duties,No single person controls a critical process end to end; prevents fraud. Collusion defeats it,D1,True,,
 SOX,Sarbanes-Oxley Act,US law on integrity of financial reporting by public companies,D1,True,"Laws, licences & export",5
 SP (SAML),Service Provider,"In SAML, the application that relies on the IdP's assertion",D5,True,,
-SPF,Sender Policy Framework,DNS record listing servers allowed to send email for a domain,D4,True,Network protocols & services,14
+SPF,Sender Policy Framework,DNS record listing servers allowed to send email for a domain,D4,True,Network protocols & services,15
 SQLi,SQL Injection,Malicious database commands in input. Best fix: parameterized queries (prepared statements),D8,True,,
-SSH,Secure Shell,Encrypted remote command line (port 22); replaces Telnet (23),D4,True,Network protocols & services,14
+SSH,Secure Shell,Encrypted remote command line (port 22); replaces Telnet (23),D4,True,Network protocols & services,15
 SSO,Single Sign-On,One login gives access to many systems; convenient but a single point of compromise,D5,True,"Authentication, SSO & Kerberos",15
 ST,Security Target,Common Criteria: the VENDOR's security claims ('what I offer'),D3,True,,
 STIG,Security Technical Implementation Guide,US DoD (DISA) configuration baselines,D7,True,,
@@ -200,7 +200,7 @@ TCB,Trusted Computing Base,"All hardware, software and firmware that enforce the
 TCP,Transmission Control Protocol,Connection-oriented; 3-way handshake SYN → SYN-ACK → ACK. SYN flood abuses it,D4,True,,
 TGS,Ticket Granting Service,Kerberos component that takes a TGT and issues service tickets,D5,True,"Authentication, SSO & Kerberos",15
 TGT,Ticket Granting Ticket,First ticket a Kerberos user receives from the AS,D5,True,"Authentication, SSO & Kerberos",15
-TLS,Transport Layer Security,Encrypts data in transit; successor to SSL; use TLS 1.2/1.3,D4,True,Network protocols & services,14
+TLS,Transport Layer Security,Encrypts data in transit; successor to SSL; use TLS 1.2/1.3,D4,True,Network protocols & services,15
 TOCTOU,Time of Check to Time of Use,Race condition: a resource changes between being checked and being used,D3,True,,
 TOE,Target of Evaluation,Common Criteria: the product being evaluated,D3,True,,
 TOGAF,The Open Group Architecture Framework,Enterprise architecture framework,D3,True,,

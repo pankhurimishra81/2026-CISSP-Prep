@@ -1,7 +1,5 @@
 # Domain 4 mind maps (text version)
 
-Live, easier-to-read version: https://claude.ai/artifact/81ge1sMSrBuacECuEbim8s
-
 ## OSI model, layer by layer
 Hook: Please Do Not Throw Sausage Pizza Away (1→7)
 - 7 Application

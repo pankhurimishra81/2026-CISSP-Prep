@@ -1,6 +1,6 @@
 Theme,Domain,Test misses (live),Also missed in LZ / quizzes,Total,Master hook – say it out loud,Rows in Test Misses,Mastered ✓
 Segmentation & NAT,D4,13,0,13,"Switch splits, Mask makes, Router relays · VPN tunnels, doesn't segment · NAT hides, doesn't filter","23, 30, 62, 64, 68, 117, 149, 152, 156, 158, 162, 166, 170",False
-Network protocols & services,D4,14,0,14,"DNSSEC verifies; DoH hides · IGMP = Multicast Party · SIP dials, RTP talks · Count the needs = count the answers","70, 111, 112, 114, 115, 150, 151, 153, 161, 164, 169, 171, 172",False
+Network protocols & services,D4,15,0,15,"DNSSEC verifies; DoH hides · IGMP = Multicast Party · SIP dials, RTP talks · Count the needs = count the answers","70, 111, 112, 114, 115, 150, 151, 153, 161, 164, 169, 171, 172",False
 Risk mgmt concepts & frameworks,D1,11,0,11,One sentence: [Threat] exploits [Vulnerability] via [Exploit] → [RISK = possible bad outcome] to [Asset] · ARO is an ingredient; FAIR is the recipe · Defence in depth = series,"44–46, 49, 94, 138, 144, 146, 185",False
 Architecture & system types,D3,17,0,17,"Embedded = computer hidden inside · Fog = hub, Edge = device · MDM → EMM → UEM · Break out = VM escape","33, 60, 61, 108, 109, 147, 179, 182",False
 "Software dev, SDLC & DB",D8,7,0,7,"CMM: I Repeat, Document, Measure, Optimise · Simultaneous edits need a Lock · Absolutes = wrong","10, 20, 87–89, 136, 137",False

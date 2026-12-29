@@ -1,6 +1,8 @@
 # Scores and progress
 
-Approximate total questions practised by 24 Dec: **~2,800**.
+**Result: passed (provisional), 29 Dec 2026, first attempt.** 150 questions in about 1 h 45 min.
+
+Approximate total questions practised: **~3,000**.
 
 ## Full practice tests
 
@@ -12,7 +14,9 @@ Approximate total questions practised by 24 Dec: **~2,800**.
 | 22 Dec | LearnZapp PT5 | 77% | D1 88, D2 79, D3 69, D4 67, D5 81, D6 79, D7 74, D8 92 |
 | 23 Dec | CertPreps PT1 (~140 Q) | 72% | 38 misses logged; >90% judgment/reading |
 | 23 Dec | Udemy Six Practice Tests (150 Q, 3 blocks) | 68% (102/150) | Blocks: 56% → 64% → 84% |
-| 24 Dec | Practice test (140 Q) | 69% (96/140) | D7 50%, D4 60%, D1 64%; 44 misses, see review |
+| 24 Dec | Practice test (140 Q) | 69% (96/140) | D7 50%, D4 60%, D1 64%; 44 misses, see [review](../05-misses/2026-12-24-test-review.md) |
+| 27 Dec | Practice test (140 Q) | 76% (106/140) | Final full test; 34 misses, see [review](../05-misses/2026-12-27-test-review.md) |
+| 29 Dec | **Real exam** | **Pass** | Scores aren't shown to passing candidates |
 
 ## Combined domain picture (21–22 Dec)
 

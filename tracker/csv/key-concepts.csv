@@ -175,7 +175,7 @@ Smoke-actuated (early warning)",Suppression types,D3,True,Physical & environment
 CPTED strategies,"Natural surveillance (SEE – lighting, windows, low hedges); Natural access control (STEER – paths, fences to controlled entrances); Territorial reinforcement (OWN – signs, boundaries). 'See it, steer it, own it'",Each other,D3,True,Physical & environmental,8
 Access control vestibule (mantrap),Two-door space allowing one person at a time; stops tailgating,Turnstile,D3,True,Physical & environmental,8
 Tailgating vs piggybacking,Tailgating = following in WITHOUT consent; piggybacking = WITH the authorized person's consent,Each other,D3,True,Physical & environmental,8
-OSI layers,"7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. 'All People Seem To Need Data Processing'",TCP/IP 4-layer model,D4,True,Network protocols & services,14
+OSI layers,"7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. 'All People Seem To Need Data Processing'",TCP/IP 4-layer model,D4,True,Network protocols & services,15
 Firewall types,"Packet filter (L3/4, no memory) → Circuit-level (L5) → Stateful (state table) → Application proxy (L7) → NGFW",WAF (web apps only),D4,True,"Firewalls, IDS & filtering",7
 Screened subnet (DMZ),Buffer zone for public servers between two firewalls; contains a breach,"VPN (encrypted tunnel), VLAN",D4,True,Segmentation & NAT,13
 Bastion host,"Hardened server exposed to attack, usually in the DMZ",Honeypot,D4,True,Segmentation & NAT,13
@@ -183,7 +183,7 @@ Bastion host,"Hardened server exposed to attack, usually in the DMZ",Honeypot,D4
 SYN flood,Half-open TCP connections exhaust server; defense SYN cookies,Smurf,D4,True,"Firewalls, IDS & filtering",7
 Smurf / Fraggle,Smurf: ICMP to broadcast with victim's spoofed IP. Fraggle: same with UDP,SYN flood,D4,True,"Firewalls, IDS & filtering",7
 Teardrop / Ping of death,Teardrop: overlapping malformed fragments. Ping of death: oversized ICMP packet,Smurf,D4,True,"Firewalls, IDS & filtering",7
-DNS cache poisoning / pharming,Fake records injected so users are redirected to malicious sites; defense DNSSEC,Phishing (lure by message),D4,True,Network protocols & services,14
+DNS cache poisoning / pharming,Fake records injected so users are redirected to malicious sites; defense DNSSEC,Phishing (lure by message),D4,True,Network protocols & services,15
 Insecure → secure protocols,"Telnet→SSH, 
 
 FTP→SFTP/FTPS, 
@@ -192,7 +192,7 @@ HTTP→HTTPS,
 
 SNMPv1/2→SNMPv3, 
 
-LDAP→LDAPS",–,D4,True,Network protocols & services,14
+LDAP→LDAPS",–,D4,True,Network protocols & services,15
 Email authentication trio,"ALL THREE are DNS records – what's IN the record decides. 
 
 LIST of servers/IPs allowed to send = SPF (Sender Policy Framework: 'who may send'). 
@@ -201,7 +201,7 @@ Public KEY to verify signatures = DKIM.
 
 RULES (none/quarantine/reject) + REPORTS = DMARC. 
 
-Test: 'Is it a list of who can send?' → SPF (missed 4x)",S/MIME (user-level encryption & signing),D4,True,Network protocols & services,14
+Test: 'Is it a list of who can send?' → SPF (missed 4x)",S/MIME (user-level encryption & signing),D4,True,Network protocols & services,15
 VPN protocols,"PPTP = insecure, avoid. L2TP = no encryption alone, pair with IPsec. IPsec = strong, network layer. TLS/SSL VPN = strong, firewall-friendly remote access",–,D4,True,VPN & IPsec,5
 Layer 2 attacks,"MAC flooding = fill switch MAC table so it broadcasts like a hub (defense: port security). 
 
@@ -371,7 +371,7 @@ L6 Presentation = format/encrypt/compress (JPEG, ASCII).
 
 L7 Application = what users use: HTTP/S, DNS, SSH, SNMP, LDAP, DHCP; application (proxy/WAF) firewalls. 
 
-Mnemonic: 'Please Do Not Throw Sausage Pizza Away'",Row 125 OSI layers; IPsec = L3 vs TLS = L4,D4,False,Network protocols & services,14
+Mnemonic: 'Please Do Not Throw Sausage Pizza Away'",Row 125 OSI layers; IPsec = L3 vs TLS = L4,D4,False,Network protocols & services,15
 RADIUS vs TACACS+ vs Diameter,"RADIUS: open standard, UDP 1812/1813, encrypts ONLY the password, combines authentication + authorization; network access (Wi-Fi 802.1X, VPN, dial-in). TACACS+: Cisco, TCP 49, encrypts the ENTIRE packet, SEPARATES all three A's; device administration (who can run which router command). Diameter: RADIUS successor, TCP/SCTP 3868, TLS/IPsec, reliable, extensible; mobile carriers (4G/LTE/5G roaming, IMS). Hooks: 'RADIUS = UDP, password only'; 'TACACS+ = TCP, Total encryption, separates AAA'; 'Diameter = twice the radius'","Kerberos (tickets, SSO in a domain); old TACACS/XTACACS",D5,False,AAA & accountability,6
 "IPsec: transport vs tunnel, AH vs ESP","TRANSPORT mode = encrypts only the PAYLOAD; original IP header stays visible; host-to-host. TUNNEL mode = encrypts the WHOLE original packet (header + payload) and adds a NEW outer IP header; gateway-to-gateway (site-to-site VPN). AH = Authentication Header: integrity + authentication, NO encryption. ESP = Encapsulating Security Payload: ENCRYPTION + integrity + authentication. IKE = sets up keys/SAs. Hooks: 'Transport = only the cargo is locked, address label visible'; 'Tunnel = whole parcel in a new envelope'; 'AH = Authenticates, ESP = Encrypts'",TLS (Layer 4) vs IPsec (Layer 3),D4,False,VPN & IPsec,5
 Evidence rules: hearsay vs best vs parol,HEARSAY = second-hand info (logs) needs a person to testify how it was produced; business records exception. BEST evidence = original over copy. PAROL = written contract is the whole deal ('parol sounds like oral'). 'Testimonial evidence rule' = not a rule (distractor),"Evidence TYPES (real, documentary, testimonial)",D7,False,Evidence & investigations,6
@@ -456,7 +456,7 @@ SET (Secure Electronic Transaction, old card payments) ·
 
 S-RPC (Secure RPC) · also DNS, DHCP, LDAP. 
 
-Hook: 'Web, Files, Mail, Remote, Manage, News, Print, Shop = things a USER does'",S-RPC (L7) vs plain RPC (L5); SSH is L7 even though it encrypts,D4,False,Network protocols & services,14
+Hook: 'Web, Files, Mail, Remote, Manage, News, Print, Shop = things a USER does'",S-RPC (L7) vs plain RPC (L5); SSH is L7 even though it encrypts,D4,False,Network protocols & services,15
 "L6 PRESENTATION – how data LOOKS (format, encrypt, compress)","Text: ASCII, EBCDIC (IBM mainframe text) · 
 
 Images: TIFF, JPEG, GIF · 
@@ -465,7 +465,7 @@ Video: MPEG ·
 
 Music: MIDI · plus encryption & compression. 
 
-Hook: 'Presentation = Pictures, Sounds, Text = file FORMATS'. If it's a file type, it's L6",Not protocols in the usual sense – formats,D4,False,Network protocols & services,14
+Hook: 'Presentation = Pictures, Sounds, Text = file FORMATS'. If it's a file type, it's L6",Not protocols in the usual sense – formats,D4,False,Network protocols & services,15
 "L5 SESSION – starts, keeps and ends conversations","SMB (Windows file sharing)
 
 RPC (Remote Procedure Call)
@@ -476,7 +476,7 @@ SQL (database sessions)
 
 NetBIOS. Circuit-level proxy firewall lives here. 
 
-Hook: 'SNORS' = SMB, NetBIOS, NFS, RPC, SQL – things that hold a session open",FTP/TFTP (L7 file transfer) vs SMB/NFS (L5 file sharing),D4,False,Network protocols & services,14
+Hook: 'SNORS' = SMB, NetBIOS, NFS, RPC, SQL – things that hold a session open",FTP/TFTP (L7 file transfer) vs SMB/NFS (L5 file sharing),D4,False,Network protocols & services,15
 L4 TRANSPORT – ports & reliable delivery,"TCP (connection, 3-way handshake)
 
 UDP (connectionless)
@@ -484,14 +484,14 @@ UDP (connectionless)
 
 SSL/TLS. Segments (TCP) / datagrams (UDP)
 
-Hook: 'Two Ugly Spies Talk' = TCP, UDP, SPX, TLS","IPX = L3, SPX = L4 (Novell pair)",D4,False,Network protocols & services,14
+Hook: 'Two Ugly Spies Talk' = TCP, UDP, SPX, TLS","IPX = L3, SPX = L4 (Novell pair)",D4,False,Network protocols & services,15
 L3 NETWORK – IP addresses & routing,"The 'I' family: IP, ICMP (ping) , GMP (multicast groups), IPsec, IPX (old Novell) · 
 
 Routing: RIP (distance vector, hop count), OSPF (link state), BGP (internet path vector) · 
 
 NAT · SKIP (Simple Key management for Internet Protocols, key exchange for IPsec-era). 
 
-Routers and packet-filter firewalls. Hook: 'I-protocols + Routing + NAT + SKIP'","OSPF = routing protocol, not wireless OFDM (T3 trap); BGP layer conflict (see row 270)",D4,False,Network protocols & services,14
+Routers and packet-filter firewalls. Hook: 'I-protocols + Routing + NAT + SKIP'","OSPF = routing protocol, not wireless OFDM (T3 trap); BGP layer conflict (see row 270)",D4,False,Network protocols & services,15
 L2 DATA LINK – MAC addresses & point-to-point links,"ARP (IP→MAC) · 
 
 Point-to-point: SLIP (Serial Line IP, old)
@@ -500,12 +500,12 @@ PPP (replaced SLIP; auth via PAP/CHAP/EAP)
 
 Tunnels: PPTP, L2F (Cisco), L2TP (no encryption → add IPsec) · Old WAN/LAN: FDDI (fibre ring), ISDN. 
 
-Switches & bridges. Hook: 'Anything with L2 or Point-to-Point in its name + ARP + FDDI/ISDN'",L2TP (L2 tunnel) vs IPsec (L3); MAC (L2) vs IP (L3),D4,False,Network protocols & services,14
+Switches & bridges. Hook: 'Anything with L2 or Point-to-Point in its name + ARP + FDDI/ISDN'",L2TP (L2 tunnel) vs IPsec (L3); MAC (L2) vs IP (L3),D4,False,Network protocols & services,15
 "L1 PHYSICAL – cables, connectors, signals","Serial standards: EIA/TIA-232, EIA/TIA-449, V.24, V.35, X.21 · 
 
 High speed: HSSI (High-Speed Serial Interface), SONET (Synchronous Optical Network, fibre) · 
 
-Physical specs of Bluetooth, 802.11 Wi-Fi, Ethernet. Hubs & repeaters. Hook: 'Numbers & cables: V.xx, X.21, EIA/TIA-xxx, HSSI, SONET = L1'",Ethernet/802.11 also define L2 framing,D4,False,Network protocols & services,14
+Physical specs of Bluetooth, 802.11 Wi-Fi, Ethernet. Hubs & repeaters. Hook: 'Numbers & cables: V.xx, X.21, EIA/TIA-xxx, HSSI, SONET = L1'",Ethernet/802.11 also define L2 framing,D4,False,Network protocols & services,15
 "Cable types & throughput (UTP categories, coax, fibre)","DECODE THE NAME: '10Base5' = 10 Mbps + BASEband + 5 × 100 m = 500 m; '10Base2' = 10 Mbps, ~200 m (really 185 m); 'T' = Twisted pair (always 100 m); first number = speed (10 / 100 / 1000 Mbps). RULE 1: every twisted-pair cable = 100 m max. RULE 2: UTP speed ×10 per step – CAT3 10 Mbps → CAT5 100 Mbps → CAT5e 1 Gbps → CAT6 10 Gbps (~55 m) → CAT6a 10 Gbps at full 100 m ('a = all the way') → CAT7 shielded. STP = 155 Mbps, 100 m. FIBRE = 2+ Gbps, 2+ km, NO EMI. EMI ladder (worst → best): UTP (high) → STP / thin coax (medium) → thick coax (low) → fibre (none). Install: UTP easiest; thick coax hardest. Hook: '3-5-5e-6 = 10, 100, 1 G, 10 G' and 'Unshielded = Unprotected'","UTP (unshielded, worst near EMI) vs STP (shielded) vs fibre (immune). Exam asks 'which cable for 1 Gbps?' → CAT5e minimum; 'longest/most secure/EMI' → fibre",D4,False,Physical & environmental,8
 NAC – Network Access Control (everything to know),"GOALS: detect/block rogue devices · confirm compliance (patches, AV, firewall on = 'health check') · reduce zero-day attacks · enforce policy network-wide · identity-based access. TIMING: PRE-admission = must be healthy BEFORE joining (stricter); POST-admission = checked after joining, kicked out if non-compliant. AGENTS: agent-based (permanent agent on device – can check deeply AND auto-fix/update); DISSOLVABLE agent (runs once, then removed); AGENTLESS (scans from the network – ports, services, vulns – can't fix the host). FAILING DEVICE → sent to QUARANTINE / REMEDIATION VLAN to get patched. Often built on 802.1X (supplicant → authenticator (switch/AP) → authentication server (RADIUS)), but 802.1X isn't required. Hook: 'NAC = the bouncer: Who are you? Are you healthy? Are you allowed?'","NAT (address translation) · DHCP (hands out IPs) · 802.1X (one way to DO the authentication part) · social engineering (people, not devices)",D4,False,NAC & 802.1X,4
 Asymmetric: WHICH KEY? (secret vs signature),"First ask the GOAL. 
